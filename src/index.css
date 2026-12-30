@@ -1,0 +1,36 @@
+
+@import "tailwindcss";
+
+:root {
+  --color-navy: #0A1628;
+  --color-gold: #D4AF37;
+  --font-logo: 'DM Serif Display', Georgia, serif;
+  --font-heading: 'DM Serif Display', Georgia, serif;
+  --font-script: 'Romanesco', cursive;
+  --font-decorative: 'Fredericka the Great', serif;
+  --font-heading: 'DM Serif Display', Georgia, serif;
+  --font-script: 'Romanesco', cursive;
+  --font-decorative: 'Fredericka the Great', serif;
+  --font-body: 'Noto Serif', Georgia, serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: #0A1628;
+  color: #ffffff;
+}
+
+input,
+button {
+  font-family: inherit;
+}
+
+.font-romanesco,
+.heading-script {
+  font-family: var(--font-script) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+  text-transform: none;
+}

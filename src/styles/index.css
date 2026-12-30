@@ -1,0 +1,161 @@
+
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  --color-navy: #0A1628;
+  --color-navy-soft: #0F1D32;
+  --color-gold: #D4AF37;
+  --color-champagne: #F5C542;
+  --color-white: #FFFFFF;
+
+  --font-heading: 'DM Serif Display', Georgia, serif;
+  --font-body: 'Noto Serif', Georgia, serif;
+  --font-script: 'Romanesco', cursive;
+  --font-decorative: 'Fredericka the Great', serif;
+  --font-logo: 'DM Serif Display', Georgia, serif;
+
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+/* Global Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Page Settings */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  overflow-x: hidden;
+
+  background: var(--color-navy);
+  color: var(--color-white);
+
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Form Elements */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Links */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Images */
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Text Selection */
+::selection {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+/* Keyboard Focus */
+:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 4px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07111F;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    #F5C542,
+    #B8860B
+  );
+}
+
+/* Font Utilities */
+.font-logo {
+  font-family: var(--font-logo);
+}
+
+.font-heading,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+h1,
+h2 {
+  font-weight: 400 !important;
+}
+
+/* Romanesco accent for the highlighted second line/phrase in headings. */
+.font-romanesco,
+.heading-script {
+  font-family: var(--font-script) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+  font-size: 1.12em;
+  line-height: .9;
+  text-transform: none;
+  display: inline-block;
+}
+
+.font-noto-serif {
+  font-family: var(--font-body);
+}
+
+.font-fredericka {
+  font-family: var(--font-decorative);
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
