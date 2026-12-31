@@ -95,7 +95,7 @@ export default function ServicesHero() {
               style={{ animationDelay: '300ms' }}
             >
               From custom signboards to precision cutting and professional
-              printing, explore creative solutions that bring your brand to life.
+              printing, explore creative solutions from our Bhagalpur, Bihar team—serving businesses across the city and nearby areas.
             </p>
 
             <div

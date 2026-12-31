@@ -18,7 +18,7 @@ function FAQHero() {
 
         <p className="mt-7 max-w-2xl text-base leading-8 text-white/65 md:text-lg">
           Find answers to common questions about our signage,
-          printing and branding services.
+          printing and branding services from our Bhagalpur, Bihar team.
         </p>
 
         <div className="mt-12 h-px w-full bg-white/15" />

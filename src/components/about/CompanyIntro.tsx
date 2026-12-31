@@ -14,7 +14,7 @@ function CompanyIntro() {
             Who We Are
           </p>
 
-          <h2 className="text-[#0D273E] text-4xl md:text-6xl font-black leading-tight">
+          <h2 className="font-heading text-[#0D273E] text-4xl md:text-6xl font-normal leading-tight">
             Creativity Meets
             <span className="heading-script text-[#B88E39]"> Craftsmanship.</span>
           </h2>
@@ -52,7 +52,7 @@ function CompanyIntro() {
                 OUR APPROACH
               </p>
 
-              <h3 className="text-white text-4xl md:text-5xl font-black mt-8 leading-tight">
+              <h3 className="font-heading text-white text-4xl md:text-5xl font-normal mt-8 leading-tight">
                 Design.
                 <br />
                 Create.

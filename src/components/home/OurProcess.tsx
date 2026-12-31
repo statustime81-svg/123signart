@@ -77,7 +77,7 @@ function OurProcess() {
       <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#C5A04B]/10 blur-[130px]" />
 
       <div className="relative mx-auto max-w-7xl px-5 md:px-10">
-        {/* HEADING */}
+        {/* HEADING — Same style as "MADE TO BE SEEN." */}
         <div className="mx-auto mb-14 max-w-3xl text-center md:mb-16">
           <div className="mb-5 inline-flex items-center gap-3">
             <span className="h-px w-8 bg-[#B88E39]" />
@@ -87,9 +87,11 @@ function OurProcess() {
             <span className="h-px w-8 bg-[#B88E39]" />
           </div>
 
-          <h2 className="text-4xl font-black leading-tight tracking-tight text-[#0D273E] md:text-6xl lg:text-7xl">
+          <h2 className="font-heading text-4xl font-black leading-[1.05] text-[#0D273E] md:text-6xl lg:text-7xl">
             FROM IDEA TO
-            <span className="block text-[#B88E39]">IMPACT.</span>
+            <span className="heading-script mt-2 block text-[#B88E39]">
+              IMPACT.
+            </span>
           </h2>
 
           <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#0D273E]/60 md:text-base">
@@ -136,7 +138,7 @@ function OurProcess() {
 
                     {/* TEXT ON TOP OF FULL IMAGE */}
                     <div className="absolute inset-x-5 bottom-5 text-white">
-                      <h3 className="text-2xl font-bold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]">
+                      <h3 className="font-heading text-2xl font-bold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]">
                         {step.title}
                       </h3>
 
@@ -172,7 +174,7 @@ function OurProcess() {
 
                     {/* BOTTOM TO TOP TEXT REVEAL — UNCHANGED */}
                     <div className="relative z-10 mt-7 translate-y-12 opacity-0 transition-all delay-200 duration-700 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus:translate-y-0 group-focus:opacity-100">
-                      <h3 className="text-2xl font-bold leading-tight text-[#E6C77F]">
+                      <h3 className="font-heading text-2xl font-bold leading-tight text-[#E6C77F]">
                         {step.backTitle}
                       </h3>
 

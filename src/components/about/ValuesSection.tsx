@@ -38,7 +38,7 @@ const values = [
 
 function ValuesSection() {
   return (
-    <section className="bg-[#F7F7F5] py-24 px-5 md:px-12 lg:px-20">
+    <section className="bg-white py-24 px-5 md:px-12 lg:px-20">
 
       <div className="max-w-3xl mb-16">
 
@@ -61,7 +61,7 @@ function ValuesSection() {
           return (
             <div
               key={item.number}
-              className="group bg-white p-8 min-h-[290px] border border-gray-100 hover:bg-[#0D273E] hover:-translate-y-2 transition-all duration-500"
+              className="group bg-white p-8 min-h-[290px] border border-slate-100 shadow-[0_8px_28px_rgba(13,39,62,.035)] hover:bg-[#0D273E] hover:-translate-y-2 transition-all duration-500"
             >
 
               <div className="flex justify-between items-center">

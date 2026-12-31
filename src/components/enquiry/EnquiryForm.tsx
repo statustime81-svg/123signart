@@ -286,7 +286,7 @@ Message: ${formData.message}
             {!loading && (
               <Send
                 size={17}
-                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                className="text-white transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#D4AF37]"
               />
             )}
           </button>

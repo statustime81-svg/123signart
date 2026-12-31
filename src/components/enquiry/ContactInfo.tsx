@@ -3,7 +3,7 @@ import {
   MessageCircle,
   Clock,
   ArrowUpRight,
-  Headphones,
+  Mail,
   MapPin,
   ExternalLink,
 } from 'lucide-react'
@@ -13,147 +13,86 @@ const contactDetails = [
     icon: Phone,
     title: 'Call Us',
     value: '+91 9631902929',
+    description: 'Talk to our signage experts.',
     link: 'tel:+919631902929',
+    featured: true,
   },
   {
     icon: MessageCircle,
-    title: 'WhatsApp',
-    value: 'Chat with our team',
+    title: 'Chat on WhatsApp',
+    value: 'Get Instant Response',
+    description: 'Share your project details directly.',
     link: 'https://wa.me/919631902929',
+  },
+  {
+    icon: Mail,
+    title: 'Email Enquiry',
+    value: 'salman.baba0019@gmail.com',
+    description: 'Write to us about your project.',
+    link: 'mailto:salman.baba0019@gmail.com',
+  },
+  {
+    icon: Clock,
+    title: 'Working Hours',
+    value: "We’re Here to Help",
+    description: 'Contact us to discuss your project.',
+    link: 'tel:+919631902929',
   },
 ]
 
 function ContactInfo() {
   return (
-    <div className="relative h-full overflow-hidden rounded-2xl bg-[#0D273E] p-7 text-white shadow-[0_20px_60px_rgba(13,39,62,.14)] sm:p-9 md:p-10">
-      <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-[#B88E39]/15" />
-      <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full border border-[#B88E39]/10" />
-      <div className="pointer-events-none absolute bottom-0 right-0 h-56 w-56 rounded-full bg-[#B88E39]/10 blur-[90px]" />
-
-      <div className="relative z-10">
-        <div className="mb-6 flex items-center gap-3">
-          <span className="h-[2px] w-9 bg-[#B88E39]" />
-          <p className="text-[10px] font-extrabold tracking-[.3em] text-[#D4AF65]">
-            CONTACT DETAILS
-          </p>
-        </div>
-
-        <h2 className="text-3xl font-black leading-tight sm:text-4xl">
-          Let's Talk
-          <br />
-          About Your
-          <span className="heading-script text-[#D4AF65]"> Project.</span>
+    <aside className="h-full">
+      <div className="mb-7">
+        <p className="mb-3 text-[10px] font-extrabold tracking-[.3em] text-[#B88E39]">CONTACT INFORMATION</p>
+        <h2 className="font-heading text-3xl font-normal leading-tight text-[#0D273E] sm:text-4xl">
+          Let’s Connect.
         </h2>
-
-        <p className="mt-5 max-w-sm text-sm leading-7 text-white/55">
-          Have questions or need a custom signage solution?
-          Connect with our team and let's discuss your requirements.
+        <p className="mt-3 max-w-md text-sm leading-7 text-slate-500">
+          Have questions? Our team is ready to discuss your next signage project.
         </p>
-
-        <div className="mt-10 space-y-4">
-          {contactDetails.map((item) => {
-            const Icon = item.icon
-            const isWhatsApp = item.title === 'WhatsApp'
-
-            return (
-              <a
-                key={item.title}
-                href={item.link}
-                target={isWhatsApp ? '_blank' : undefined}
-                rel={isWhatsApp ? 'noopener noreferrer' : undefined}
-                className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#B88E39]/50 hover:bg-white/[0.08]"
-              >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[#B88E39]/40 bg-[#B88E39]/10 text-[#D4AF65] transition-all duration-300 group-hover:bg-[#B88E39] group-hover:text-white">
-                  <Icon size={20} />
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <p className="mb-1 text-[10px] font-bold tracking-wider text-white/40">
-                    {item.title.toUpperCase()}
-                  </p>
-                  <p className="break-words text-sm font-semibold text-white">
-                    {item.value}
-                  </p>
-                </div>
-
-                <ArrowUpRight
-                  size={18}
-                  className="shrink-0 text-[#D4AF65] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-                />
-              </a>
-            )
-          })}
-        </div>
-
-        {/* Bhagalpur service-area map (city-level; no street address is assumed). */}
-        <div className="mt-8 overflow-hidden rounded-xl border border-white/10 bg-white/[0.04]">
-          <div className="flex items-center justify-between gap-3 p-4">
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#B88E39]/35 bg-[#B88E39]/10 text-[#D4AF65]">
-                <MapPin size={19} />
-              </span>
-              <div>
-                <p className="text-[10px] font-bold tracking-[0.18em] text-[#D4AF65]">
-                  SERVICE AREA
-                </p>
-                <p className="mt-1 text-sm font-semibold text-white">
-                  Bhagalpur, Bihar, India
-                </p>
-              </div>
-            </div>
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Bhagalpur%2C+Bihar%2C+India"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open Bhagalpur on Google Maps"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 text-[#D4AF65] transition-all duration-300 hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0D273E]"
-            >
-              <ExternalLink size={16} />
-            </a>
-          </div>
-          <iframe
-            title="Map of Bhagalpur, Bihar"
-            src="https://www.google.com/maps?q=Bhagalpur%2C%20Bihar%2C%20India&output=embed"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="h-40 w-full border-0 bg-white"
-          />
-          <a
-            href="https://www.google.com/maps/search/?api=1&query=Bhagalpur%2C+Bihar%2C+India"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-between gap-3 px-4 py-3 text-xs font-bold text-[#D4AF65] transition-colors hover:bg-white/[0.06] hover:text-white"
-          >
-            Open Bhagalpur on Google Maps
-            <ArrowUpRight size={15} />
-          </a>
-        </div>
-
-        <div className="mt-9 border-t border-white/10 pt-7">
-          <div className="flex items-center gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#B88E39]/10 text-[#D4AF65]">
-              <Clock size={20} />
-            </div>
-
-            <div>
-              <p className="text-sm font-bold text-white">
-                Business Enquiries
-              </p>
-              <p className="mt-1 text-xs leading-5 text-white/45">
-                Get in touch for project discussions and custom requirements.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-8 flex items-center gap-3 border-t border-white/10 pt-6">
-          <Headphones size={17} className="text-[#D4AF65]" />
-          <span className="text-[9px] font-bold tracking-[.2em] text-white/45">
-            WE'RE HERE TO HELP YOU
-          </span>
-        </div>
       </div>
-    </div>
+
+      <div className="space-y-4">
+        {contactDetails.map((item) => {
+          const Icon = item.icon
+          return (
+            <a
+              key={item.title}
+              href={item.link}
+              target={item.title === 'Chat on WhatsApp' ? '_blank' : undefined}
+              rel={item.title === 'Chat on WhatsApp' ? 'noopener noreferrer' : undefined}
+              className={`group flex min-h-[112px] items-center gap-4 rounded-2xl border p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#B88E39]/50 hover:shadow-[0_14px_35px_rgba(13,39,62,.09)] sm:p-6 ${
+                item.featured
+                  ? 'border-[#0D273E] bg-[#0D273E] text-white shadow-[0_14px_35px_rgba(13,39,62,.12)]'
+                  : 'border-[#E8E7E2] bg-white text-[#0D273E]'
+              }`}
+            >
+              <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${
+                item.featured ? 'bg-[#D4AF37] text-[#0D273E]' : 'bg-[#F7F3E8] text-[#B88E39]'
+              }`}>
+                <Icon size={21} strokeWidth={1.7} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className={`block text-xs ${item.featured ? 'text-white/70' : 'text-slate-400'}`}>{item.title}</span>
+                <span className={`mt-1 block break-words text-base font-bold ${item.featured ? '!text-white' : 'text-[#0D273E]'}`} style={item.featured ? { color: '#FFFFFF', WebkitTextFillColor: '#FFFFFF' } : undefined}>{item.value}</span>
+                <span className={`mt-1 block text-xs leading-5 ${item.featured ? 'text-white/65' : 'text-slate-500'}`}>{item.description}</span>
+              </span>
+              <ArrowUpRight size={19} className={`shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 ${item.featured ? 'text-[#D4AF37]' : 'text-[#0D273E]'}`} />
+            </a>
+          )
+        })}
+      </div>
+
+      <div className="mt-4 flex items-center gap-4 rounded-2xl border border-[#E8E5D9] bg-[#F7F5EE] p-5">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#B88E39]"><MapPin size={20} /></span>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-bold text-[#0D273E]">123SIGNART</p>
+          <p className="mt-1 text-xs leading-5 text-slate-500">Premium Signage &amp; Branding Solutions · Bhagalpur, Bihar</p>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Bhagalpur%2C+Bihar%2C+India" target="_blank" rel="noopener noreferrer" aria-label="Open Bhagalpur on Google Maps" className="text-[#B88E39] transition-colors hover:text-[#0D273E]"><ExternalLink size={17} /></a>
+      </div>
+    </aside>
   )
 }
 

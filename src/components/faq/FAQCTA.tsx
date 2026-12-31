@@ -1,6 +1,7 @@
 
 import { ArrowUpRight, MessageCircle } from 'lucide-react'
 import { Link } from 'react-router'
+import { SITE_CONTACT } from '../../data/site'
 
 function FAQCTA() {
   return (
@@ -14,7 +15,7 @@ function FAQCTA() {
           <h2 className="mt-5 max-w-2xl text-3xl font-extrabold leading-tight md:text-5xl">
             Let's talk about your
             <br />
-            <span className="heading-script text-[#F5C542]">next project.</span>
+            <span className="heading-script text-[#B88E39]">next project.</span>
           </h2>
 
           <p className="mt-5 max-w-xl text-sm leading-7 text-white/60">
@@ -33,7 +34,7 @@ function FAQCTA() {
           </Link>
 
           <a
-            href="https://wa.me/919631902929"
+            href={SITE_CONTACT.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
             className="site-button site-button--light-outline inline-flex items-center gap-3 border border-white/25 px-7 py-4 text-sm font-bold text-white transition hover:border-[#B88E39] hover:text-[#B88E39]"

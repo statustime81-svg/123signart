@@ -1,0 +1,19 @@
+123SIGNART project update
+
+Included changes:
+1. Home hero keeps its image/text slider and now includes Bhagalpur, Bihar service-area messaging.
+2. Our Work hero is now a matching full-width photographic slider. The images and corresponding heading/description change together.
+3. Contact details are centralized in src/data/site.ts and updated throughout the public website:
+   Phone / WhatsApp: +91 9631902928
+   Email: salman.baba0019@gmail.com
+   Address: Limra Complex, Khanpatti, Back Side of Tikamanjhi Park, Bhagalpur - 812001, Bihar
+4. Contact page map now points to the supplied Bhagalpur address.
+5. Public page hero copy and footer reinforce Bhagalpur, Bihar service coverage.
+6. Highlighted heading accents were normalized to the site's B88E39 gold.
+
+Replace your project with the contents of this ZIP, or copy the changed files into the matching paths.
+Do not replace your own .env file. It is intentionally excluded from this ZIP.
+
+Validation:
+- Modified TS/TSX files passed a TypeScript transpile/syntax check.
+- A full npm build was not run because the package dependencies were not available in the offline npm cache.

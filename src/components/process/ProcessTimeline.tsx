@@ -50,7 +50,7 @@ function ProcessTimeline() {
             OUR WORKFLOW
           </p>
 
-          <h2 className="mt-5 text-3xl font-extrabold leading-tight text-[#0D273E] md:text-5xl">
+          <h2 className="font-heading mt-5 text-3xl font-normal leading-tight text-[#0D273E] md:text-5xl">
             A clear process.
             <br />
             <span className="heading-script text-[#B88E39]">A thoughtful result.</span>
@@ -80,7 +80,7 @@ function ProcessTimeline() {
                     {label}
                   </p>
 
-                  <h3 className="text-xl font-extrabold text-[#0D273E] md:text-2xl">
+                  <h3 className="font-heading text-xl font-normal text-[#0D273E] md:text-2xl">
                     {title}
                   </h3>
 

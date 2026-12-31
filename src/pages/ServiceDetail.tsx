@@ -522,7 +522,7 @@ function ServiceDetail() {
           <h2 className="mt-5 text-3xl leading-tight md:text-5xl">
             Have a project in
             <br />
-            <span className="heading-script text-[#F5C542]">mind?</span>
+            <span className="heading-script text-[#B88E39]">mind?</span>
           </h2>
 
           <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-white/65">
