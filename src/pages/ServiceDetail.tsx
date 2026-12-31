@@ -68,7 +68,7 @@ function ServiceDetail() {
 
         <Link
           to="/services"
-          className="mt-8 inline-flex items-center gap-3 bg-[#0D273E] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#B88E39]"
+          className="site-button site-button--secondary mt-8 inline-flex items-center gap-3 bg-[#0D273E] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#B88E39]"
         >
           <ArrowLeft size={18} />
           Back to Services
@@ -181,7 +181,7 @@ function ServiceDetail() {
               <div className="service-reveal service-delay-2 mt-9 flex flex-wrap gap-4">
                 <a
                   href="#service-overview"
-                  className="group inline-flex items-center gap-4 bg-[#B88E39] px-6 py-4 text-[11px] font-extrabold tracking-wider text-white transition duration-300 hover:-translate-y-1 hover:bg-[#0D273E] hover:shadow-xl"
+                  className="site-button site-button--primary group inline-flex items-center gap-4 bg-[#B88E39] px-6 py-4 text-[11px] font-extrabold tracking-wider text-white transition duration-300 hover:-translate-y-1 hover:bg-[#0D273E] hover:shadow-xl"
                 >
                   EXPLORE SERVICE
 
@@ -193,7 +193,7 @@ function ServiceDetail() {
 
                 <Link
                   to="/contact"
-                  className="group inline-flex items-center gap-4 border border-[#0D273E]/20 px-6 py-4 text-[11px] font-extrabold tracking-wider text-[#0D273E] transition duration-300 hover:-translate-y-1 hover:border-[#B88E39] hover:bg-[#0D273E] hover:text-white"
+                  className="site-button site-button--outline group inline-flex items-center gap-4 border border-[#0D273E]/20 px-6 py-4 text-[11px] font-extrabold tracking-wider text-[#0D273E] transition duration-300 hover:-translate-y-1 hover:border-[#B88E39] hover:bg-[#0D273E] hover:text-white"
                 >
                   GET A QUOTE
 
@@ -317,7 +317,7 @@ function ServiceDetail() {
 
             <Link
               to="/contact"
-              className="group mt-9 inline-flex items-center gap-4 bg-[#0D273E] px-7 py-4 text-xs font-extrabold tracking-wider text-white transition duration-300 hover:-translate-y-1 hover:bg-[#B88E39]"
+              className="site-button site-button--secondary group mt-9 inline-flex items-center gap-4 bg-[#0D273E] px-7 py-4 text-xs font-extrabold tracking-wider text-white transition duration-300 hover:-translate-y-1 hover:bg-[#B88E39]"
             >
               DISCUSS YOUR PROJECT
 
@@ -532,7 +532,7 @@ function ServiceDetail() {
 
           <Link
             to="/contact"
-            className="group mt-9 inline-flex items-center gap-4 bg-[#B88E39] px-8 py-4 text-xs font-extrabold tracking-wider text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-[#0D273E] hover:shadow-xl"
+            className="site-button site-button--primary group mt-9 inline-flex items-center gap-4 bg-[#B88E39] px-8 py-4 text-xs font-extrabold tracking-wider text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-[#0D273E] hover:shadow-xl"
           >
             GET IN TOUCH
 

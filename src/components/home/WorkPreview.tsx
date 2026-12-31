@@ -194,7 +194,7 @@ function WorkPreview() {
         <div className="mt-14 text-center">
           <Link
             to="/videos"
-            className="group inline-flex items-center gap-4 rounded-sm bg-[#0D273E] px-8 py-4 text-xs font-bold tracking-wider text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#B88E39]"
+            className="site-button site-button--secondary group inline-flex items-center gap-4 rounded-sm bg-[#0D273E] px-8 py-4 text-xs font-bold tracking-wider text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#B88E39]"
           >
             EXPLORE MORE WORK
 

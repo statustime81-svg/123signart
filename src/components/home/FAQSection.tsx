@@ -222,7 +222,7 @@ function FAQSection() {
                 <button
                   type="submit"
                   disabled={submitting || question.trim().length < 5}
-                  className="group inline-flex min-w-[210px] items-center justify-center gap-4 rounded-full bg-gradient-to-r from-[#B88E39] to-[#D9AE45] px-8 py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(184,142,57,0.25)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(184,142,57,0.4)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+                  className="site-button site-button--primary group inline-flex min-w-[210px] items-center justify-center gap-4 rounded-full bg-gradient-to-r from-[#B88E39] to-[#D9AE45] px-8 py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(184,142,57,0.25)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(184,142,57,0.4)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                 >
                   {submitting ? 'SENDING...' : 'ASK OUR TEAM'}
                   {submitting ? (

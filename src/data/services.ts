@@ -30,7 +30,7 @@ export const services = [
     category: 'PRINTING',
     description: 'Custom banners for events, promotions and brand visibility.',
     icon: PanelsTopLeft,
-    image: '/images/services/banner-printing.png',
+    image: '/images/img/img21.jpeg',
   },
   {
     id: '03',
@@ -54,7 +54,7 @@ export const services = [
     category: 'ILLUMINATED SIGNAGE',
     description: 'Bright and long-lasting glow boards for maximum visibility.',
     icon: Zap,
-    image: '/images/services/glow-sign-board.png',
+    image: '/images/img/img29.jpeg',
   },
   {
     id: '06',
@@ -70,7 +70,7 @@ export const services = [
     category: 'ILLUMINATED SIGNAGE',
     description: 'Custom neon signage that adds style and uniqueness.',
     icon: Sparkles,
-    image: '/images/services/neon-signs.png',
+    image: '/images/img/img39.jpeg',
   },
   {
     id: '08',
@@ -78,7 +78,7 @@ export const services = [
     category: 'SIGNAGE',
     description: 'Durable premium metal lettering for lasting identity.',
     icon: PenTool,
-    image: '/images/services/metal-steel-letters.png',
+    image: '/images/img/img38.jpeg',
   },
   {
     id: '09',
@@ -86,7 +86,7 @@ export const services = [
     category: 'PRINTING',
     description: 'Versatile vinyl printing for walls, vehicles and branding.',
     icon: Printer,
-    image: '/images/services/vinyl-printing.png',
+    image: '/images/img/img12.jpeg',
   },
   {
     id: '10',
@@ -102,7 +102,7 @@ export const services = [
     category: 'CUSTOM SIGNAGE',
     description: 'Custom name plates for offices, homes and commercial spaces.',
     icon: Badge,
-    image: '/images/services/name-plates.png',
+    image: '/images/img/img36.jpeg',
   },
   {
     id: '12',
@@ -110,7 +110,7 @@ export const services = [
     category: 'CUTTING',
     description: 'Precise laser cutting for intricate designs and shapes.',
     icon: Scissors,
-    image: '/images/services/laser-cutting.png',
+    image: '/images/services/laser-cnc.png',
   },
   {
     id: '13',
@@ -118,7 +118,7 @@ export const services = [
     category: 'CUTTING',
     description: 'Advanced CNC cutting for accurate, detailed fabrication.',
     icon: Settings,
-    image: '/images/services/cnc-cutting.png',
+    image: '/images/services/laser-cnc.png',
   },
   {
     id: '14',
@@ -126,7 +126,7 @@ export const services = [
     category: 'CUTTING',
     description: 'Reflective radium cutting for high-visibility signage.',
     icon: CircleDot,
-    image: '/images/services/radium-cutting.png',
+    image: '/images/img/img21.jpeg',
   },
   {
     id: '15',
@@ -134,6 +134,6 @@ export const services = [
     category: 'DIGITAL SIGNAGE',
     description: 'Dynamic digital boards for modern business branding.',
     icon: Monitor,
-    image: '/images/services/digital-boards.png',
+    image: '/images/img/img24.jpeg',
   },
 ]

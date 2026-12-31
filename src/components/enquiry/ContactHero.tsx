@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Sparkles, MapPin } from 'lucide-react'
 
 function ContactHero() {
   return (
@@ -91,7 +91,7 @@ function ContactHero() {
 
           <a
             href="#enquiry-form"
-            className="group inline-flex items-center gap-4 rounded-sm bg-[#0D273E] px-7 py-5 text-xs font-extrabold tracking-[.16em] text-white shadow-lg shadow-[#0D273E]/10 transition-all duration-300 hover:-translate-y-1 hover:bg-[#B88E39] hover:shadow-xl"
+            className="site-button site-button--secondary group inline-flex items-center gap-4 rounded-sm bg-[#0D273E] px-7 py-5 text-xs font-extrabold tracking-[.16em] text-white shadow-lg shadow-[#0D273E]/10 transition-all duration-300 hover:-translate-y-1 hover:bg-[#B88E39] hover:shadow-xl"
           >
             DISCUSS YOUR PROJECT
             <ArrowUpRight
@@ -107,9 +107,20 @@ function ContactHero() {
           123SIGNART / CONTACT
         </span>
 
-        <div className="flex items-center gap-3 text-[9px] font-extrabold tracking-[.2em] text-[#0D273E]">
-          START A CONVERSATION
-          <ArrowDown size={15} className="text-[#B88E39]" />
+        <div className="flex flex-wrap items-center justify-end gap-4">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Bhagalpur%2C+Bihar%2C+India"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-[9px] font-bold tracking-[.12em] text-[#A77A25] transition-colors hover:text-[#0D273E]"
+          >
+            <MapPin size={14} />
+            BHAGALPUR, BIHAR
+          </a>
+          <div className="flex items-center gap-3 text-[9px] font-extrabold tracking-[.2em] text-[#0D273E]">
+            START A CONVERSATION
+            <ArrowDown size={15} className="text-[#B88E39]" />
+          </div>
         </div>
       </div>
     </section>

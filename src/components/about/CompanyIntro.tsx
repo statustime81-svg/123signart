@@ -32,7 +32,7 @@ function CompanyIntro() {
 
           <Link
             to="/contact"
-            className="inline-flex items-center gap-3 mt-9 text-[#0D273E] font-bold border-b-2 border-[#B88E39] pb-2 hover:gap-5 transition-all duration-300"
+            className="site-button site-button--secondary mt-9 inline-flex items-center gap-3"
           >
             LET'S WORK TOGETHER
             <ArrowUpRight size={20} />

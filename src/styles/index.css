@@ -2,7 +2,7 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
   --color-navy: #0A1628;
   --color-navy-soft: #0F1D32;
@@ -39,8 +39,8 @@ body {
   margin: 0;
   overflow-x: hidden;
 
-  background: var(--color-navy);
-  color: var(--color-white);
+  background: #FFFFFF;
+  color: var(--color-navy);
 
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -107,7 +107,7 @@ svg {
   );
 }
 
-/* Font Utilities */
+/* Font Utilities — keep the existing 123SIGNART type system consistent site-wide. */
 .font-logo {
   font-family: var(--font-logo);
 }
@@ -140,13 +140,24 @@ h2 {
   display: inline-block;
 }
 
-.font-noto-serif {
-  font-family: var(--font-body);
+.font-noto-serif,
+.font-body {
+  font-family: var(--font-body), Georgia, serif;
+}
+
+.font-heading,
+.font-serif {
+  font-family: var(--font-heading), Georgia, serif;
 }
 
 .font-fredericka {
-  font-family: var(--font-decorative);
+  font-family: var(--font-decorative), Georgia, serif;
 }
+
+.font-logo {
+  font-family: var(--font-logo), Georgia, serif;
+}
+
 
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
@@ -157,5 +168,125 @@ h2 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Shared CTA button system: consistent shape, spacing and readable hover states. */
+.site-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  padding: 0.85rem 1.55rem;
+  font-family: var(--font-body), Georgia, serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.035em;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  transition:
+    color 260ms ease,
+    background-color 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease,
+    transform 260ms ease;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+.site-button svg {
+  flex: 0 0 auto;
+  transition: transform 260ms ease, color 260ms ease;
+}
+
+.site-button--compact {
+  min-height: 36px;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.62rem;
+}
+
+.site-button--primary {
+  border-color: #C79A36;
+  background: linear-gradient(110deg, #D4AF37 0%, #F5C542 100%);
+  color: #0A1628 !important;
+  box-shadow: 0 9px 22px rgba(184, 142, 57, 0.18);
+}
+
+.site-button--primary:hover {
+  transform: translateY(-2px);
+  border-color: #D4AF37;
+  background: #0D273E;
+  color: #FFFFFF !important;
+  box-shadow: 0 13px 28px rgba(13, 39, 62, 0.2);
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+.site-button--secondary {
+  border-color: #0D273E;
+  background: #0D273E;
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 20px rgba(13, 39, 62, 0.12);
+}
+
+.site-button--secondary:hover {
+  transform: translateY(-2px);
+  border-color: #D4AF37;
+  background: linear-gradient(110deg, #D4AF37 0%, #F5C542 100%);
+  color: #0A1628 !important;
+  box-shadow: 0 12px 25px rgba(184, 142, 57, 0.22);
+  -webkit-text-fill-color: #0A1628 !important;
+}
+
+.site-button--outline {
+  border-color: rgba(13, 39, 62, 0.28);
+  background: #FFFFFF;
+  color: #0D273E !important;
+}
+
+.site-button--outline:hover {
+  transform: translateY(-2px);
+  border-color: #D4AF37;
+  background: #0D273E;
+  color: #FFFFFF !important;
+  box-shadow: 0 10px 24px rgba(13, 39, 62, 0.14);
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+.site-button--light-outline {
+  border-color: rgba(255, 255, 255, 0.62);
+  background: rgba(10, 22, 40, 0.48);
+  color: #FFFFFF !important;
+  backdrop-filter: blur(12px);
+}
+
+.site-button--light-outline:hover {
+  transform: translateY(-2px);
+  border-color: #F5C542;
+  background: #F5C542;
+  color: #0A1628 !important;
+  -webkit-text-fill-color: #0A1628 !important;
+}
+
+.site-button:focus-visible {
+  outline: 3px solid #F5C542;
+  outline-offset: 3px;
+}
+
+.site-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+}
+
+@media (max-width: 480px) {
+  .site-button {
+    min-height: 45px;
+    padding: 0.75rem 1.15rem;
+    font-size: 0.68rem;
   }
 }

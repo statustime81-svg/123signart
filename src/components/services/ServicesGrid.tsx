@@ -1,43 +1,32 @@
-import { useState } from 'react'
 import { ArrowUpRight, Image as ImageIcon } from 'lucide-react'
 import { Link } from 'react-router'
 import { services } from '../../data/services'
 import { serviceDetails } from '../../data/serviceDetails'
 
-const IMAGE_EXTENSIONS = ['webp', 'jpg', 'jpeg', 'png', 'avif'] as const
-
+import { useState } from 'react'
 type ServiceCardImageProps = {
-  imageNumber: number
+  image: string
   alt: string
 }
 
-function ServiceCardImage({ imageNumber, alt }: ServiceCardImageProps) {
-  const [extensionIndex, setExtensionIndex] = useState(0)
-  const [failed, setFailed] = useState(false)
-
-  const imageSrc = `/images/img/img${imageNumber}.${IMAGE_EXTENSIONS[extensionIndex]}`
+function ServiceCardImage({ image, alt }: ServiceCardImageProps) {
+  const [imageFailed, setImageFailed] = useState(false)
 
   return (
     <div className="relative h-[92px] w-[92px] shrink-0 overflow-hidden rounded-xl bg-[#E9EDF0] sm:h-[104px] sm:w-[104px]">
-      {!failed ? (
+      {!imageFailed ? (
         <img
-          src={imageSrc}
+          src={image}
           alt={alt}
           loading="lazy"
           decoding="async"
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-          onError={() => {
-            if (extensionIndex < IMAGE_EXTENSIONS.length - 1) {
-              setExtensionIndex((current) => current + 1)
-            } else {
-              setFailed(true)
-            }
-          }}
+          onError={() => setImageFailed(true)}
         />
       ) : (
         <div className="flex h-full w-full flex-col items-center justify-center gap-1 bg-gradient-to-br from-[#E9EDF0] to-[#D8DEE4] text-[#0D273E]/45">
           <ImageIcon size={20} />
-          <span className="text-[8px] font-semibold tracking-wide">IMAGE MISSING</span>
+          <span className="text-[8px] font-semibold tracking-wide">IMAGE UNAVAILABLE</span>
         </div>
       )}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#0D273E]/15 via-transparent to-white/10" />
@@ -67,7 +56,7 @@ function ServicesGrid() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 xl:gap-5">
-          {services.map((service, index) => {
+          {services.map((service) => {
             const detail = serviceDetails.find((item) => item.title === service.title)
             const destination = detail ? `/services/${detail.slug}` : '/contact'
 
@@ -78,7 +67,7 @@ function ServicesGrid() {
                 className="group relative flex min-h-[148px] items-center gap-3 overflow-hidden rounded-2xl border border-[#0D273E]/[0.07] bg-white p-3 shadow-[0_6px_22px_rgba(13,39,62,0.045)] transition-all duration-500 hover:-translate-y-1.5 hover:border-[#B88E39]/55 hover:shadow-[0_18px_38px_rgba(13,39,62,0.12)] sm:gap-4 sm:p-4"
               >
                 <ServiceCardImage
-                  imageNumber={index + 1}
+                  image={service.image}
                   alt={`${service.title} signage project by 123SIGNART`}
                 />
 
@@ -117,7 +106,7 @@ function ServicesGrid() {
           </p>
           <Link
             to="/contact"
-            className="group inline-flex min-h-11 items-center justify-center gap-3 rounded-full bg-[#0D273E] px-6 py-3 text-[9px] font-extrabold tracking-[0.15em] text-white shadow-[0_8px_20px_rgba(13,39,62,0.14)] transition-all duration-300 hover:-translate-y-1 hover:bg-gradient-to-r hover:from-[#B88E39] hover:to-[#F5C542] hover:text-[#0D273E] hover:shadow-[0_12px_25px_rgba(184,142,57,0.24)] sm:text-[10px]"
+            className="site-button site-button--secondary group inline-flex min-h-11 items-center justify-center gap-3 rounded-full bg-[#0D273E] px-6 py-3 text-[9px] font-extrabold tracking-[0.15em] text-white shadow-[0_8px_20px_rgba(13,39,62,0.14)] transition-all duration-300 hover:-translate-y-1 hover:bg-gradient-to-r hover:from-[#B88E39] hover:to-[#F5C542] hover:text-[#0D273E] hover:shadow-[0_12px_25px_rgba(184,142,57,0.24)] sm:text-[10px]"
           >
             DISCUSS YOUR PROJECT
             <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

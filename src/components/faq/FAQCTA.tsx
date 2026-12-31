@@ -26,7 +26,7 @@ function FAQCTA() {
         <div className="flex flex-wrap gap-4">
           <Link
             to="/contact"
-            className="inline-flex items-center gap-3 bg-[#B88E39] px-7 py-4 text-sm font-bold text-white transition hover:bg-white hover:text-[#0D273E]"
+            className="site-button site-button--primary inline-flex items-center gap-3 bg-[#B88E39] px-7 py-4 text-sm font-bold text-white transition hover:bg-white hover:text-[#0D273E]"
           >
             Contact Us
             <ArrowUpRight size={18} />
@@ -36,7 +36,7 @@ function FAQCTA() {
             href="https://wa.me/919631902929"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 border border-white/25 px-7 py-4 text-sm font-bold text-white transition hover:border-[#B88E39] hover:text-[#B88E39]"
+            className="site-button site-button--light-outline inline-flex items-center gap-3 border border-white/25 px-7 py-4 text-sm font-bold text-white transition hover:border-[#B88E39] hover:text-[#B88E39]"
           >
             <MessageCircle size={18} />
             WhatsApp

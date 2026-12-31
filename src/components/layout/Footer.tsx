@@ -14,6 +14,7 @@ import {
   Printer,
   Layers3,
   CreditCard,
+  MapPin,
 } from "lucide-react";
 
 const quickLinks = [
@@ -127,7 +128,7 @@ function Footer() {
 
           <Link
             to="/contact"
-            className="group mt-7 inline-flex items-center justify-center gap-3 rounded-full border border-[#F5C542]/70 bg-[#D4AF37] px-7 py-3.5 text-[11px] font-extrabold tracking-[0.16em] text-[#071827] shadow-[0_10px_28px_rgba(0,0,0,0.28)] transition-all duration-300 hover:-translate-y-1 hover:border-[#FFE08A] hover:bg-[#F5C542] hover:shadow-[0_14px_34px_rgba(212,175,55,0.28)]"
+            className="site-button site-button--primary group mt-7 inline-flex items-center justify-center gap-3 rounded-full border border-[#F5C542]/70 bg-[#D4AF37] px-7 py-3.5 text-[11px] font-extrabold tracking-[0.16em] text-[#071827] shadow-[0_10px_28px_rgba(0,0,0,0.28)] transition-all duration-300 hover:-translate-y-1 hover:border-[#FFE08A] hover:bg-[#F5C542] hover:shadow-[0_14px_34px_rgba(212,175,55,0.28)]"
           >
             LET'S WORK TOGETHER
             <ArrowUpRight
@@ -153,6 +154,17 @@ function Footer() {
             and premium branding solutions that help businesses
             stand out from the crowd.
           </p>
+
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Bhagalpur%2C+Bihar%2C+India"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-[#A77A25] transition-colors hover:text-[#0D273E]"
+          >
+            <MapPin size={15} />
+            Serving Bhagalpur and nearby areas
+            <ArrowUpRight size={13} />
+          </a>
 
           <Link
             to="/about"
@@ -310,7 +322,7 @@ function Footer() {
             />
           </Link>
 
-          <p>Designed for creative brands.</p>
+          <p>Serving Bhagalpur, Bihar · Designed for creative brands.</p>
         </div>
       </div>
     </footer>

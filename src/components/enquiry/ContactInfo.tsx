@@ -4,6 +4,8 @@ import {
   Clock,
   ArrowUpRight,
   Headphones,
+  MapPin,
+  ExternalLink,
 } from 'lucide-react'
 
 const contactDetails = [
@@ -81,6 +83,50 @@ function ContactInfo() {
               </a>
             )
           })}
+        </div>
+
+        {/* Bhagalpur service-area map (city-level; no street address is assumed). */}
+        <div className="mt-8 overflow-hidden rounded-xl border border-white/10 bg-white/[0.04]">
+          <div className="flex items-center justify-between gap-3 p-4">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#B88E39]/35 bg-[#B88E39]/10 text-[#D4AF65]">
+                <MapPin size={19} />
+              </span>
+              <div>
+                <p className="text-[10px] font-bold tracking-[0.18em] text-[#D4AF65]">
+                  SERVICE AREA
+                </p>
+                <p className="mt-1 text-sm font-semibold text-white">
+                  Bhagalpur, Bihar, India
+                </p>
+              </div>
+            </div>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Bhagalpur%2C+Bihar%2C+India"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Bhagalpur on Google Maps"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 text-[#D4AF65] transition-all duration-300 hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0D273E]"
+            >
+              <ExternalLink size={16} />
+            </a>
+          </div>
+          <iframe
+            title="Map of Bhagalpur, Bihar"
+            src="https://www.google.com/maps?q=Bhagalpur%2C%20Bihar%2C%20India&output=embed"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-40 w-full border-0 bg-white"
+          />
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Bhagalpur%2C+Bihar%2C+India"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between gap-3 px-4 py-3 text-xs font-bold text-[#D4AF65] transition-colors hover:bg-white/[0.06] hover:text-white"
+          >
+            Open Bhagalpur on Google Maps
+            <ArrowUpRight size={15} />
+          </a>
         </div>
 
         <div className="mt-9 border-t border-white/10 pt-7">

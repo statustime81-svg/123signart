@@ -159,7 +159,7 @@ export default function ImagesGallery() {
           <p className="font-noto-serif text-xs text-slate-500">Have a project in mind? Let’s make it stand out.</p>
           <Link
             to="/contact"
-            className="gallery-project-cta group relative z-20 inline-flex min-h-[52px] min-w-[220px] items-center justify-center gap-3 rounded-full bg-[#0D273E] px-7 py-4 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#B88E39]"
+            className="site-button site-button--secondary gallery-project-cta group relative z-20 inline-flex min-h-[52px] min-w-[220px] items-center justify-center gap-3 rounded-full bg-[#0D273E] px-7 py-4 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#B88E39]"
           >
             <span className="gallery-project-cta__label">Start a project</span>
             <ArrowUpRight

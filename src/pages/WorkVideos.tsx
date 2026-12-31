@@ -29,7 +29,7 @@ export default function WorkVideos() {
         >
           <Link
             to="/"
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#0D273E]/15 bg-white px-4 py-2 text-[10px] font-bold tracking-[0.12em] text-[#0D273E] shadow-sm transition hover:-translate-y-0.5 hover:border-[#B88E39] hover:text-[#A77A25]"
+            className="site-button site-button--outline mb-6 inline-flex items-center gap-2 rounded-full border border-[#0D273E]/15 bg-white px-4 py-2 text-[10px] font-bold tracking-[0.12em] text-[#0D273E] shadow-sm transition hover:-translate-y-0.5 hover:border-[#B88E39] hover:text-[#A77A25]"
           >
             <ArrowLeft size={14} /> BACK TO HOME
           </Link>
@@ -77,7 +77,7 @@ export default function WorkVideos() {
           </p>
           <Link
             to="/contact"
-            className="mt-5 inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5C542] px-7 py-3.5 text-xs font-bold text-[#0A1628] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_30px_rgba(212,175,55,.25)]"
+            className="site-button site-button--primary mt-5 inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5C542] px-7 py-3.5 text-xs font-bold text-[#0A1628] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_30px_rgba(212,175,55,.25)]"
           >
             DISCUSS YOUR PROJECT
           </Link>

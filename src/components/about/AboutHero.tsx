@@ -28,14 +28,14 @@ function AboutHero() {
 
           <Link
             to="/services"
-            className="bg-[#B88E39] text-white px-7 py-4 font-bold text-sm hover:bg-white hover:text-[#0D273E] transition-all duration-300"
+            className="site-button site-button--primary bg-[#B88E39] text-white px-7 py-4 font-bold text-sm hover:bg-white hover:text-[#0D273E] transition-all duration-300"
           >
             EXPLORE SERVICES
           </Link>
 
           <Link
             to="/contact"
-            className="border border-white/30 text-white px-7 py-4 font-bold text-sm hover:bg-white hover:text-[#0D273E] transition-all duration-300"
+            className="site-button site-button--light-outline border border-white/30 text-white px-7 py-4 font-bold text-sm hover:bg-white hover:text-[#0D273E] transition-all duration-300"
           >
             CONTACT US
           </Link>

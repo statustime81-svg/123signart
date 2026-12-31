@@ -4,7 +4,6 @@ import {
   Lightbulb,
   Layers3,
   Scissors,
-  CreditCard,
   ArrowUpRight,
 } from 'lucide-react'
 import { Link } from 'react-router'
@@ -35,27 +34,27 @@ const services = [
     position: 'center 50%',
   },
   {
-    title: 'ACP Fabrication',
-    slug: 'acp-fabrication',
-    description: 'Contemporary ACP elevation and exterior branding.',
+    title: 'ACP Fabrication & Elevation',
+    slug: 'acp-fabrication-elevation',
+    description: 'Contemporary ACP elevation, cladding and exterior branding.',
     icon: Layers3,
     image: '/images/home/service-storefront-acp.webp',
     position: 'center 46%',
   },
   {
-    title: 'Laser & CNC Cutting',
-    slug: 'laser-cnc-cutting',
-    description: 'Precision cutting for creative signage and custom designs.',
-    icon: Scissors,
-    image: '/images/home/service-cnc-finish.webp',
+    title: 'Glow Sign Boards',
+    slug: 'glow-sign-boards',
+    description: 'Illuminated display boards for clear business visibility.',
+    icon: Lightbulb,
+    image: '/images/img/img29.jpeg',
     position: 'center 50%',
   },
   {
-    title: 'Visiting Cards & Printing',
-    slug: 'visiting-cards-printing',
-    description: 'Professional print materials for your business identity.',
-    icon: CreditCard,
-    image: '/images/home/service-print-display.webp',
+    title: 'Laser Cutting',
+    slug: 'laser-cutting',
+    description: 'Precision laser cutting for custom shapes and detailed designs.',
+    icon: Scissors,
+    image: '/images/services/laser-cnc.png',
     position: 'center 50%',
   },
 ]
@@ -130,7 +129,7 @@ function ServicesSection() {
         <div className="mt-10 text-center md:mt-12">
           <Link
             to="/services"
-            className="group inline-flex items-center gap-3 rounded-full bg-[#0D273E] px-7 py-3.5 text-[10px] font-bold tracking-[0.15em] text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#B88E39] hover:text-[#0D273E] hover:shadow-xl sm:px-9 sm:py-4 sm:text-xs"
+            className="site-button site-button--secondary group inline-flex items-center gap-3 rounded-full bg-[#0D273E] px-7 py-3.5 text-[10px] font-bold tracking-[0.15em] text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#B88E39] hover:text-[#0D273E] hover:shadow-xl sm:px-9 sm:py-4 sm:text-xs"
           >
             EXPLORE ALL SERVICES
             <ArrowUpRight size={17} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />

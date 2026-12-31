@@ -1,283 +1,397 @@
-/* =====================================
-   123SIGNART - SMOOTH LOADER
-===================================== */
+/* 123SIGNART — 4 second liquid-drop loader | ivory, navy and metallic gold */
 
 .loader-screen {
+  --loader-gold: #c49334;
+  --loader-gold-light: #f9e8b2;
+  --loader-navy: #102b45;
   position: fixed;
   inset: 0;
-  z-index: 99999;
-
+  z-index: 999999;
   width: 100%;
   height: 100vh;
   height: 100dvh;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
+  display: grid;
+  place-items: center;
   overflow: hidden;
-  background: #ffffff;
-
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(245, 224, 173, .22) 0%, rgba(255, 255, 255, 0) 43%),
+    linear-gradient(135deg, #fffefa 0%, #ffffff 52%, #fffdf7 100%);
   opacity: 1;
   visibility: visible;
-
-  transition:
-    opacity 450ms linear,
-    visibility 450ms linear;
+  transition: opacity 360ms cubic-bezier(.4, 0, .2, 1), visibility 360ms ease;
+  contain: layout paint;
 }
 
-/* =====================================
-   FALLING GOLDEN POINT
-===================================== */
-
-.loader-point {
-  position: absolute;
-  top: 0;
-  left: 50%;
-
-  width: 11px;
-  height: 11px;
-
-  border-radius: 50%;
-  background: #B88E39;
-
-  box-shadow: 0 0 15px rgba(184, 142, 57, 0.4);
-
-  transform: translate(-50%, -15px);
-
-  animation: pointDrop 350ms
-    cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
-}
-
-/* =====================================
-   LARGE CIRCLE
-===================================== */
-
-.loader-circle {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-
-  width: min(330px, 82vw);
-  aspect-ratio: 1 / 1;
-
-  overflow: hidden;
-  border-radius: 50%;
-
-  background: #ffffff;
-
-  transform: translate(-50%, -50%) scale(0.02);
-
-  animation: circleAppear 200ms
-    cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
-}
-
-/* =====================================
-   GOLDEN FILL
-===================================== */
-
-.loader-fill {
-  position: absolute;
-  inset: 8px;
-  z-index: 1;
-
-  border-radius: 50%;
-
-  background: linear-gradient(
-    180deg,
-    #EBD69F 0%,
-    #D4AF65 45%,
-    #B88E39 100%
-  );
-
-  transform: scaleY(0);
-  transform-origin: bottom;
-
-  animation: fillCircle 1200ms 150ms linear forwards;
-}
-
-/* =====================================
-   CIRCLE OUTLINE
-===================================== */
-
-.loader-circle-svg {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-
-  width: 100%;
-  height: 100%;
-
-  transform: rotate(-90deg);
-}
-
-.loader-circle-svg circle {
-  fill: none;
-  stroke-width: 1.8;
-}
-
-.loader-circle-track {
-  stroke: rgba(184, 142, 57, 0.2);
-}
-
-.loader-circle-progress {
-  stroke: #B88E39;
-  stroke-linecap: round;
-
-  stroke-dashoffset: 307.88;
-
-  animation: drawCircle 1200ms 150ms linear forwards;
-}
-
-/* =====================================
-   BRAND TEXT REVEAL
-===================================== */
-
-.loader-brand {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 5px;
-
-  opacity: 0;
-
-  transform: translateY(15px);
-  clip-path: inset(100% 0 0 0);
-  filter: blur(4px);
-
-  transition:
-    opacity 350ms linear,
-    transform 350ms cubic-bezier(0.25, 0.1, 0.25, 1),
-    clip-path 350ms linear,
-    filter 350ms linear;
-}
-
-.loader-brand-visible {
-  opacity: 1;
-
-  transform: translateY(0);
-  clip-path: inset(0 0 0 0);
-  filter: blur(0);
-}
-
-.loader-brand-number {
-  color: #0D273E;
-
-  font-family: inherit;
-  font-size: clamp(33px, 6vw, 42px);
-  font-weight: 900;
-
-  letter-spacing: -2px;
-}
-
-.loader-brand-name {
-  color: #0D273E;
-
-  font-family: inherit;
-  font-size: clamp(29px, 5vw, 37px);
-  font-weight: 900;
-
-  letter-spacing: -1.5px;
-}
-
-/* =====================================
-   ANIMATIONS
-===================================== */
-
-@keyframes pointDrop {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -15px);
-  }
-
-  15% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-    transform: translate(-50%, calc(50dvh - 5.5px));
-  }
-}
-
-@keyframes circleAppear {
-  0% {
-    transform: translate(-50%, -50%) scale(0.02);
-  }
-
-  100% {
-    transform: translate(-50%, -50%) scale(1);
-  }
-}
-
-@keyframes drawCircle {
-  from {
-    stroke-dashoffset: 307.88;
-  }
-
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes fillCircle {
-  from {
-    transform: scaleY(0);
-  }
-
-  to {
-    transform: scaleY(1);
-  }
-}
-
-/* =====================================
-   EXIT
-===================================== */
-
-.loader-exit {
+.loader-screen--exit {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
 
-/* =====================================
-   RESPONSIVE
-===================================== */
-
-@media (max-width: 600px) {
-  .loader-circle {
-    width: min(285px, 82vw);
-  }
-
-  .loader-brand-number {
-    font-size: 29px;
-  }
-
-  .loader-brand-name {
-    font-size: 26px;
-  }
+/* Subtle gold ribbons in the corners. */
+.loader-corner {
+  position: absolute;
+  z-index: -1;
+  width: min(45vw, 620px);
+  height: min(32vw, 390px);
+  pointer-events: none;
+  opacity: .66;
+  filter: drop-shadow(0 8px 15px rgba(173, 128, 38, .08));
 }
 
-/* =====================================
-   REDUCED MOTION
-===================================== */
+.loader-corner--top {
+  top: -170px;
+  left: -155px;
+  border: 1px solid rgba(198, 154, 58, .48);
+  border-radius: 0 0 90% 0;
+  transform: rotate(-15deg);
+  box-shadow: inset -10px -8px 0 -9px rgba(255,255,255,.95), inset -19px -16px 0 -18px rgba(198,154,58,.35);
+}
+
+.loader-corner--bottom {
+  right: -165px;
+  bottom: -190px;
+  border: 1px solid rgba(198, 154, 58, .5);
+  border-radius: 90% 0 0 0;
+  transform: rotate(-15deg);
+  box-shadow: inset 10px 8px 0 -9px rgba(255,255,255,.95), inset 19px 16px 0 -18px rgba(198,154,58,.35);
+}
+
+.loader-soft-glow {
+  position: absolute;
+  width: min(52vw, 650px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(227, 192, 112, .16), rgba(255,255,255,0) 68%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+/* Falling gold droplet: begins above viewport and lands in the centre. */
+.loader-drop {
+  position: absolute;
+  z-index: 10;
+  top: -28px;
+  left: 50%;
+  width: 15px;
+  height: 19px;
+  border-radius: 80% 10% 75% 75%;
+  background: linear-gradient(135deg, #fff5cf 0%, #e8bb56 42%, #a8751c 100%);
+  box-shadow: 0 0 18px rgba(198,154,58,.58), 0 0 38px rgba(198,154,58,.24);
+  transform: translate3d(-50%, 0, 0) rotate(45deg);
+  animation: loaderDropFall 520ms cubic-bezier(.48, 0, .22, 1) forwards;
+  will-change: top, transform, opacity;
+}
+
+.loader-impact {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgba(198,154,58,.75);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0) scale(.2);
+  animation: loaderImpact 460ms 450ms ease-out forwards;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.loader-stage {
+  position: relative;
+  width: min(760px, 94vw);
+  height: min(480px, 76vh);
+  display: grid;
+  place-items: center;
+}
+
+/* Circle is drawn while it expands from the droplet's impact point. */
+.loader-circle-shell {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(250px, 31vw, 340px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate3d(-50%, -50%, 0) scale(.01);
+  transform-origin: center;
+  animation: loaderCircleForm 720ms 430ms cubic-bezier(.16, .9, .22, 1) forwards;
+  filter: drop-shadow(0 15px 24px rgba(164, 116, 28, .13));
+  will-change: transform;
+}
+
+.loader-circle-interior {
+  position: absolute;
+  inset: 7px;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fff 0%, #fdfbf5 100%);
+  box-shadow: inset 0 0 0 1px rgba(185, 139, 45, .12), inset 0 0 25px rgba(198,154,58,.09);
+}
+
+/* The whole gold body rises from below; the two independent wave layers
+   create a clearly visible moving liquid surface while it fills. */
+.loader-liquid {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  border-radius: 0 0 50% 50%;
+  background: linear-gradient(180deg, #f8dfa0 0%, #e5bd60 24%, #c18e33 63%, #9d6d21 100%);
+  transform: translate3d(0, 102%, 0);
+  animation: loaderLiquidRise 1.72s 1.08s linear forwards;
+  box-shadow: inset 0 10px 22px rgba(255,255,255,.34);
+  will-change: transform;
+}
+
+.loader-liquid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(110deg, transparent 18%, rgba(255,255,255,.19) 42%, transparent 62%);
+  transform: translate3d(-120%, 0, 0);
+  animation: loaderLiquidSheen 1.15s 1.65s ease-in-out forwards;
+  pointer-events: none;
+}
+
+.loader-wave {
+  position: absolute;
+  z-index: 3;
+  top: -29px;
+  left: 0;
+  width: 200%;
+  height: 68px;
+  will-change: transform;
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-wave svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: translate3d(0, 0, 0);
+  animation: loaderWaveBob 1.35s ease-in-out infinite alternate;
+  backface-visibility: hidden;
+}
+
+.loader-wave path { fill: #f3d17c; }
+
+.loader-wave--back {
+  top: -24px;
+  opacity: .88;
+  animation: loaderWaveDrift 2.15s linear infinite;
+}
+.loader-wave--back path { fill: #fae8b7; }
+
+.loader-wave--front {
+  top: -31px;
+  opacity: 1;
+  animation: loaderWaveDrift 1.45s linear infinite reverse;
+}
+
+.loader-liquid-sheen {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  left: 12%;
+  width: 76%;
+  height: 1px;
+  background: rgba(255,255,255,.62);
+  box-shadow: 0 0 13px rgba(255,255,255,.65);
+}
+
+.loader-bubble {
+  position: absolute;
+  z-index: 4;
+  bottom: -12px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(255,255,255,.56);
+  border-radius: 50%;
+  background: rgba(255,255,255,.18);
+  opacity: 0;
+  animation: loaderBubbleRise 1.15s 2.05s ease-in infinite;
+}
+.loader-bubble--one { left: 28%; }
+.loader-bubble--two { left: 59%; width: 5px; height: 5px; animation-delay: 2.22s; }
+.loader-bubble--three { left: 73%; width: 4px; height: 4px; animation-delay: 2.38s; }
+
+/* Metallic outline is drawn around the expanding liquid vessel. */
+.loader-circle-outline {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+
+.loader-circle-outline circle {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.loader-circle-track {
+  stroke: rgba(190, 145, 51, .18);
+  stroke-width: 1.35;
+}
+
+.loader-circle-progress {
+  stroke: url(#loaderGoldStroke);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-dasharray: 345.58;
+  stroke-dashoffset: 345.58;
+  filter: drop-shadow(0 0 5px rgba(198,154,58,.36));
+  animation: loaderCircleDraw 1.05s 470ms cubic-bezier(.22,.65,.2,1) forwards;
+}
+
+.loader-circle-inner-glint {
+  stroke: rgba(255,255,255,.72);
+  stroke-width: .85;
+  stroke-dasharray: 345.58;
+  stroke-dashoffset: 345.58;
+  animation: loaderCircleDraw 1.1s 540ms ease-out forwards;
+}
+
+/* Oversized 123SIGNART wordmark rises and expands out from the circle. */
+.loader-brand {
+  position: absolute;
+  z-index: 12;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  max-width: 98vw;
+  white-space: nowrap;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(3rem, 8.8vw, 6.25rem);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -.075em;
+  line-height: 1;
+  opacity: 0;
+  clip-path: inset(42% 38% 42% 38%);
+  transform: translate3d(-50%, -43%, 0) scale(.52);
+  filter: blur(8px);
+  text-shadow: 0 4px 14px rgba(255,255,255,.48), 0 8px 20px rgba(111,75,17,.14);
+  transition:
+    opacity 720ms ease,
+    clip-path 820ms cubic-bezier(.16,1,.3,1),
+    transform 820ms cubic-bezier(.16,1,.3,1),
+    filter 720ms ease;
+  will-change: opacity, transform, filter, clip-path;
+}
+
+.loader-brand--visible {
+  opacity: 1;
+  clip-path: inset(-20% -3% -20% -3%);
+  transform: translate3d(-50%, -50%, 0) scale(1);
+  filter: blur(0);
+}
+
+.loader-brand-number { color: #102b45; }
+.loader-brand-gold {
+  background: linear-gradient(105deg, #9b6c1e 0%, #f5d47c 24%, #b17c23 54%, #efd083 76%, #9b6c1e 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.loader-brand-spark {
+  position: absolute;
+  top: -17px;
+  right: 16%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff0b4;
+  box-shadow: 0 0 8px 3px rgba(226,177,71,.56), 0 0 24px 7px rgba(226,177,71,.28);
+  opacity: 0;
+}
+.loader-brand--visible .loader-brand-spark { animation: loaderSpark 760ms .22s ease-out forwards; }
+
+@keyframes loaderDropFall {
+  0% { top: -28px; opacity: 0; transform: translate3d(-50%, 0, 0) rotate(45deg) scale(.7); }
+  12% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { top: 50%; opacity: 0; transform: translate3d(-50%, -50%, 0) rotate(45deg) scale(.2); }
+}
+
+@keyframes loaderImpact {
+  0% { opacity: .8; transform: translate3d(-50%, -50%, 0) scale(.15); }
+  100% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(4.4); }
+}
+
+@keyframes loaderCircleForm {
+  0% { transform: translate3d(-50%, -50%, 0) scale(.01); }
+  72% { transform: translate3d(-50%, -50%, 0) scale(1.055); }
+  100% { transform: translate3d(-50%, -50%, 0) scale(1); }
+}
+
+@keyframes loaderCircleDraw { to { stroke-dashoffset: 0; } }
+
+@keyframes loaderLiquidRise {
+  from { transform: translate3d(0, 102%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes loaderWaveBob {
+  from { transform: translate3d(0, -3px, 0); }
+  to { transform: translate3d(0, 4px, 0); }
+}
+
+@keyframes loaderWaveDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes loaderLiquidSheen {
+  0% { transform: translate3d(-120%, 0, 0); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translate3d(120%, 0, 0); opacity: 0; }
+}
+
+@keyframes loaderBubbleRise {
+  0% { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; }
+  18% { opacity: .65; }
+  100% { transform: translate3d(0, -190px, 0) scale(1.1); opacity: 0; }
+}
+
+@keyframes loaderSpark {
+  0% { transform: scale(.1); opacity: 0; }
+  28% { transform: scale(1.8); opacity: 1; }
+  100% { transform: scale(.5); opacity: .25; }
+}
+
+@media (max-width: 600px) {
+  .loader-stage { width: 100vw; height: 380px; }
+  .loader-circle-shell { width: min(76vw, 292px); }
+  .loader-brand { font-size: clamp(2.45rem, 9.2vw, 3.8rem); letter-spacing: -.085em; }
+  .loader-corner { opacity: .42; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .loader-point,
-  .loader-circle,
-  .loader-fill,
-  .loader-circle-progress {
+  .loader-drop,
+  .loader-impact,
+  .loader-circle-shell,
+  .loader-circle-progress,
+  .loader-circle-inner-glint,
+  .loader-liquid,
+  .loader-wave,
+  .loader-wave svg,
+  .loader-liquid::after,
+  .loader-bubble {
     animation-duration: 1ms !important;
     animation-delay: 0ms !important;
   }
-
-  .loader-brand,
-  .loader-screen {
-    transition-duration: 1ms !important;
-  }
+  .loader-brand { transition-duration: 1ms !important; }
 }

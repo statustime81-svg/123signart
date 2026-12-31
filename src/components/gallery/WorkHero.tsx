@@ -50,7 +50,7 @@ function WorkHero() {
 
             <a
               href="#portfolio"
-              className="group inline-flex items-center gap-3 rounded-md bg-[#C5A04B] px-5 py-3.5 text-[10px] font-extrabold tracking-wider text-[#071827] transition-all duration-300 hover:-translate-y-1 hover:bg-[#E0BD65]"
+              className="site-button site-button--primary group inline-flex items-center gap-3 rounded-md bg-[#C5A04B] px-5 py-3.5 text-[10px] font-extrabold tracking-wider text-[#071827] transition-all duration-300 hover:-translate-y-1 hover:bg-[#E0BD65]"
             >
               EXPLORE PROJECTS
               <ArrowDown
@@ -61,7 +61,7 @@ function WorkHero() {
 
             <a
               href="/contact"
-              className="group inline-flex items-center gap-3 rounded-md border border-white/60 px-5 py-3.5 text-[10px] font-extrabold tracking-wider text-white transition-all duration-300 hover:border-[#D4AF65] hover:bg-white hover:text-[#0D273E]"
+              className="site-button site-button--light-outline group inline-flex items-center gap-3 rounded-md border border-white/60 px-5 py-3.5 text-[10px] font-extrabold tracking-wider text-white transition-all duration-300 hover:border-[#D4AF65] hover:bg-white hover:text-[#0D273E]"
             >
               GET A QUOTE
               <ArrowUpRight size={16} />

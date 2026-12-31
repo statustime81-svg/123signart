@@ -162,7 +162,7 @@ function PortfolioLightbox({
               <Link
                 to="/contact#enquiry-form"
                 onClick={onClose}
-                className="group flex w-full items-center justify-between bg-[#0D273E] px-6 py-5 text-xs font-extrabold tracking-[.12em] text-white transition-all duration-300 hover:bg-[#B88E39]"
+                className="site-button site-button--secondary group flex w-full items-center justify-between bg-[#0D273E] px-6 py-5 text-xs font-extrabold tracking-[.12em] text-white transition-all duration-300 hover:bg-[#B88E39]"
               >
                 <span>DISCUSS YOUR PROJECT</span>
 

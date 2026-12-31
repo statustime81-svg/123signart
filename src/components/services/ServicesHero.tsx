@@ -104,7 +104,7 @@ export default function ServicesHero() {
             >
               <a
                 href="#all-services"
-                className="group inline-flex items-center gap-4 rounded-md bg-[#B88E39] px-6 py-4 text-xs font-extrabold tracking-wider text-white shadow-lg shadow-[#B88E39]/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[#0D273E] hover:shadow-xl"
+                className="site-button site-button--primary group inline-flex items-center gap-4 rounded-md bg-[#B88E39] px-6 py-4 text-xs font-extrabold tracking-wider text-white shadow-lg shadow-[#B88E39]/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[#0D273E] hover:shadow-xl"
               >
                 EXPLORE SERVICES
                 <ArrowDown
@@ -115,7 +115,7 @@ export default function ServicesHero() {
 
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-4 rounded-md border border-[#0D273E]/20 px-6 py-4 text-xs font-extrabold tracking-wider text-[#0D273E] transition-all duration-300 hover:-translate-y-1 hover:border-[#B88E39] hover:bg-[#0D273E] hover:text-white"
+                className="site-button site-button--outline group inline-flex items-center gap-4 rounded-md border border-[#0D273E]/20 px-6 py-4 text-xs font-extrabold tracking-wider text-[#0D273E] transition-all duration-300 hover:-translate-y-1 hover:border-[#B88E39] hover:bg-[#0D273E] hover:text-white"
               >
                 GET A QUOTE
                 <ArrowUpRight

@@ -126,7 +126,7 @@ Message: ${formData.message}
             href={whatsappURL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-7 inline-flex items-center justify-center gap-3 rounded-lg bg-green-600 px-7 py-4 text-xs font-extrabold tracking-wider text-white transition-all duration-300 hover:-translate-y-1 hover:bg-green-700 hover:shadow-lg"
+            className="site-button site-button--secondary mt-7 inline-flex items-center justify-center gap-3 rounded-lg bg-green-600 px-7 py-4 text-xs font-extrabold tracking-wider text-white transition-all duration-300 hover:-translate-y-1 hover:bg-green-700 hover:shadow-lg"
           >
             CONTINUE ON WHATSAPP
             <ArrowUpRight size={17} />
@@ -279,7 +279,7 @@ Message: ${formData.message}
           <button
             type="submit"
             disabled={loading}
-            className="group flex w-full items-center justify-center gap-3 rounded-lg bg-[#0D273E] px-6 py-5 text-xs font-extrabold tracking-[.16em] text-white shadow-lg shadow-[#0D273E]/10 transition-all duration-300 hover:-translate-y-1 hover:bg-[#B88E39] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+            className="site-button site-button--secondary group flex w-full items-center justify-center gap-3 rounded-lg bg-[#0D273E] px-6 py-5 text-xs font-extrabold tracking-[.16em] text-white shadow-lg shadow-[#0D273E]/10 transition-all duration-300 hover:-translate-y-1 hover:bg-[#B88E39] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
           >
             {loading ? 'SUBMITTING...' : 'SEND ENQUIRY'}
 

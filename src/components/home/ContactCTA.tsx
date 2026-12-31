@@ -237,7 +237,7 @@ ${formData.message}
               {/* SUBMIT */}
               <button
                 type="submit"
-                className="group mt-5 flex min-h-[54px] w-full items-center justify-between overflow-hidden rounded-lg bg-[#0D273E] pl-6 text-sm font-bold tracking-[0.12em] text-white transition-all duration-300 hover:bg-[#173B59]"
+                className="site-button site-button--secondary group mt-5 flex min-h-[54px] w-full items-center justify-between overflow-hidden rounded-lg bg-[#0D273E] pl-6 text-sm font-bold tracking-[0.12em] text-white transition-all duration-300 hover:bg-[#173B59]"
               >
                 <span>SEND ENQUIRY</span>
                 <span className="flex h-[54px] w-[65px] items-center justify-center bg-[#D5A83F] text-[#0D273E] transition-all duration-300 group-hover:w-[82px]">
@@ -431,7 +431,7 @@ ${formData.message}
             <button
               type="button"
               onClick={() => setShowSuccess(false)}
-              className="mt-6 w-full rounded-lg bg-[#0D273E] px-6 py-3.5 text-sm font-bold tracking-wide text-white transition hover:bg-[#173B59]"
+              className="site-button site-button--secondary mt-6 w-full rounded-lg bg-[#0D273E] px-6 py-3.5 text-sm font-bold tracking-wide text-white transition hover:bg-[#173B59]"
             >
               GOT IT
             </button>

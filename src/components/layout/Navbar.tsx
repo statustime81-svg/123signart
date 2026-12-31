@@ -7,7 +7,11 @@ import {
   X,
   Phone,
   MessageCircle,
+  Globe2,
+  ChevronDown,
+  Check,
 } from 'lucide-react'
+import { useLanguage } from '../../i18n/LanguageContext'
 
 const navLinks = [
   { name: 'Home', path: '/' },
@@ -28,6 +32,8 @@ function Navbar() {
 
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [languageOpen, setLanguageOpen] = useState(false)
+  const { language, setLanguage } = useLanguage()
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 30)
@@ -130,8 +136,57 @@ function Navbar() {
           </span>
         </Link>
 
-        {/* Right actions: Call, WhatsApp and Quote */}
+        {/* Right actions: Language, Call, WhatsApp and Quote */}
         <div className="flex items-center justify-end gap-1.5 sm:gap-3">
+          <div className="relative shrink-0">
+            <button
+              type="button"
+              onClick={() => setLanguageOpen((open) => !open)}
+              aria-label={language === 'en' ? 'Choose language' : 'भाषा चुनें'}
+              aria-expanded={languageOpen}
+              className="group flex h-9 items-center justify-center gap-1.5 rounded-full border border-[#D4AF37]/55 bg-[#0A1628]/35 px-2.5 text-[10px] font-extrabold tracking-wide text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C542] hover:bg-[#F5C542] hover:text-[#0A1628] sm:h-10 sm:px-3"
+            >
+              <Globe2 size={15} />
+              <span>{language === 'en' ? 'EN' : 'हिं'}</span>
+              <ChevronDown size={12} className={`transition-transform ${languageOpen ? 'rotate-180' : ''}`} />
+            </button>
+
+            <AnimatePresence>
+              {languageOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                  transition={{ duration: 0.18 }}
+                  className="absolute right-0 top-full z-[80] mt-2 w-40 overflow-hidden rounded-xl border border-[#D4AF37]/25 bg-[#0A1628] p-1.5 shadow-[0_16px_40px_rgba(0,0,0,.3)]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLanguage('en')
+                      setLanguageOpen(false)
+                    }}
+                    className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-xs font-semibold text-white transition-colors hover:bg-white/10 hover:text-[#F5C542]"
+                  >
+                    <span>English</span>
+                    {language === 'en' && <Check size={15} className="text-[#F5C542]" />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLanguage('hi')
+                      setLanguageOpen(false)
+                    }}
+                    className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-xs font-semibold text-white transition-colors hover:bg-white/10 hover:text-[#F5C542]"
+                  >
+                    <span>Hindi</span>
+                    {language === 'hi' && <Check size={15} className="text-[#F5C542]" />}
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
           <a
             href={`tel:${CONTACT_PHONE}`}
             aria-label="Call 123SIGNART"
@@ -160,7 +215,7 @@ function Navbar() {
                 window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
               }
             }}
-            className="group ml-0.5 flex h-9 shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F5C542] px-2.5 text-[8px] font-extrabold uppercase tracking-[.06em] text-[#0A1628] shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_7px_22px_rgba(212,175,55,.3)] sm:ml-1 sm:h-10 sm:gap-1.5 sm:px-5 sm:text-[10px]"
+            className="site-button site-button--primary site-button--compact group ml-0.5 flex h-9 shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F5C542] px-2.5 text-[8px] font-extrabold uppercase tracking-[.06em] text-[#0A1628] shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_7px_22px_rgba(212,175,55,.3)] sm:ml-1 sm:h-10 sm:gap-1.5 sm:px-5 sm:text-[10px]"
           >
             <span className="sm:hidden">Quote</span>
             <span className="hidden sm:inline">Get a Quote</span>

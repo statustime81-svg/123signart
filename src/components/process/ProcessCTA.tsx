@@ -22,7 +22,7 @@ function ProcessCTA() {
 
       <Link
         to="/contact"
-        className="mt-9 inline-flex items-center gap-3 bg-[#0D273E] px-8 py-4 text-sm font-bold text-white transition duration-300 hover:bg-white hover:text-[#0D273E]"
+        className="site-button site-button--secondary mt-9 inline-flex items-center gap-3 bg-[#0D273E] px-8 py-4 text-sm font-bold text-white transition duration-300 hover:bg-white hover:text-[#0D273E]"
       >
         Start Your Project
         <ArrowUpRight size={18} />
