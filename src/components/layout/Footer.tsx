@@ -18,45 +18,147 @@ import {
   MapPin,
   Sparkles,
 } from "lucide-react";
+import { useLanguage } from "../../i18n/LanguageContext";
 
-const quickLinks = [
-  { name: "Home", path: "/", icon: House },
-  { name: "About Us", path: "/about", icon: Info },
-  { name: "Services", path: "/services", icon: BriefcaseBusiness },
-  { name: "Our Work", path: "/work", icon: Images },
-  { name: "Contact", path: "/contact", icon: MessageCircle },
+const quickLinksMeta = [
+  { path: "/", icon: House },
+  { path: "/about", icon: Info },
+  { path: "/services", icon: BriefcaseBusiness },
+  { path: "/work", icon: Images },
+  { path: "/contact", icon: MessageCircle },
 ];
 
-const services = [
-  { name: "Flex & Digital Printing", icon: Printer },
-  { name: "Acrylic Letters & Boards", icon: Layers3 },
-  { name: "3D LED Letters", icon: Layers3 },
-  { name: "ACP Fabrication", icon: BriefcaseBusiness },
-  { name: "Laser & CNC Cutting", icon: CreditCard },
+const servicesMeta = [
+  { icon: Printer },
+  { icon: Layers3 },
+  { icon: Layers3 },
+  { icon: BriefcaseBusiness },
+  { icon: CreditCard },
 ];
 
-const contactItems = [
+const contactMeta = [
   {
-    title: "Call Us",
-    subtitle: SITE_CONTACT.phoneDisplay,
     icon: Phone,
     href: `tel:${SITE_CONTACT.phoneTel}`,
   },
   {
-    title: "WhatsApp",
-    subtitle: "Chat with our team",
     icon: MessageCircle,
     href: SITE_CONTACT.whatsapp,
   },
   {
-    title: "Email Enquiry",
-    subtitle: SITE_CONTACT.email,
     icon: Mail,
     href: SITE_CONTACT.emailLink,
   },
 ];
 
+const translations = {
+  en: {
+    kicker: "CREATIVE SIGNAGE. POWERFUL BRANDING.",
+    headingLine: "Let's Build Something ",
+    headingHighlight: "Unforgettable.",
+    bannerDesc:
+      "Transforming ideas into impactful signage and premium branding solutions that make your business stand out everywhere.",
+    premiumFab: "PREMIUM FABRICATION",
+    locationShort: "BHAGALPUR, BIHAR",
+    workTogether: "Let's Work Together",
+    callNow: "Call Now",
+    aboutTitle: "About 123SIGNART",
+    aboutDesc:
+      "We transform creative ideas into impactful signage and premium branding solutions that help businesses stand out from the crowd.",
+    servingAreas: "Serving Bhagalpur, Bihar & nearby areas",
+    discoverMore: "Discover More",
+    quickLinksTitle: "Quick Links",
+    quickLinks: ["Home", "About Us", "Services", "Our Work", "Contact"],
+    servicesTitle: "Our Services",
+    services: [
+      "Flex & Digital Printing",
+      "Acrylic Letters & Boards",
+      "3D LED Letters",
+      "ACP Fabrication",
+      "Laser & CNC Cutting",
+    ],
+    contactTitle: "Get In Touch",
+    contactItems: [
+      { title: "Call Us", subtitle: SITE_CONTACT.phoneDisplay },
+      { title: "WhatsApp", subtitle: "Chat with our team" },
+      { title: "Email Enquiry", subtitle: SITE_CONTACT.email },
+    ],
+    logoAria: "123SIGNART Home",
+    logoAlt: "123SIGNART — All Work Advance Solution",
+    logoTagline: "All Work Advance Solution",
+    workingHoursTitle: "Working Hours",
+    workingDays: "Monday – Saturday",
+    workingAssist: "Contact us for project assistance.",
+    ourLocationTitle: "Our Location",
+    rightsReserved: "All rights reserved.",
+    createAmazing: "Let's Create Something Amazing",
+    basedIn: "Based in Bhagalpur, Bihar",
+    backToTop: "Back to top",
+  },
+  hi: {
+    kicker: "क्रिएटिव साइनेज। शक्तिशाली ब्रांडिंग।",
+    headingLine: "आइए बनाएं कुछ ",
+    headingHighlight: "अविस्मरणीय।",
+    bannerDesc:
+      "विचारों को प्रभावशाली साइनेज और प्रीमियम ब्रांडिंग समाधानों में बदलना, जो आपके बिजनेस को हर जगह अलग दिखाएं।",
+    premiumFab: "प्रीमियम फैब्रिकेशन",
+    locationShort: "भागलपुर, बिहार",
+    workTogether: "आइए साथ काम करें",
+    callNow: "अभी कॉल करें",
+    aboutTitle: "123SIGNART के बारे में",
+    aboutDesc:
+      "हम क्रिएटिव विचारों को प्रभावशाली साइनेज और प्रीमियम ब्रांडिंग समाधानों में बदलते हैं जो बिजनेस को भीड़ से अलग दिखाते हैं।",
+    servingAreas: "भागलपुर, बिहार और आसपास के क्षेत्रों में सेवा",
+    discoverMore: "और जानें",
+    quickLinksTitle: "त्वरित लिंक",
+    quickLinks: ["होम", "हमारे बारे में", "सेवाएं", "हमारा काम", "संपर्क"],
+    servicesTitle: "हमारी सेवाएं",
+    services: [
+      "फ्लेक्स और डिजिटल प्रिंटिंग",
+      "एक्रिलिक लेटर्स और बोर्ड्स",
+      "3D LED लेटर्स",
+      "ACP फैब्रिकेशन",
+      "लेजर और CNC कटिंग",
+    ],
+    contactTitle: "संपर्क करें",
+    contactItems: [
+      { title: "कॉल करें", subtitle: SITE_CONTACT.phoneDisplay },
+      { title: "व्हाट्सएप", subtitle: "हमारी टीम से चैट करें" },
+      { title: "ईमेल पूछताछ", subtitle: SITE_CONTACT.email },
+    ],
+    logoAria: "123SIGNART होम",
+    logoAlt: "123SIGNART — All Work Advance Solution",
+    logoTagline: "हर काम का उन्नत समाधान",
+    workingHoursTitle: "कार्य समय",
+    workingDays: "सोमवार – शनिवार",
+    workingAssist: "प्रोजेक्ट सहायता के लिए संपर्क करें।",
+    ourLocationTitle: "हमारा स्थान",
+    rightsReserved: "सर्वाधिकार सुरक्षित।",
+    createAmazing: "आइए कुछ अद्भुत बनाएं",
+    basedIn: "भागलपुर, बिहार में स्थित",
+    backToTop: "ऊपर जाएं",
+  },
+} as const;
+
 function Footer() {
+  const { language } = useLanguage();
+  const t = translations[language === "hi" ? "hi" : "en"];
+
+  const quickLinks = quickLinksMeta.map((meta, index) => ({
+    ...meta,
+    name: t.quickLinks[index],
+  }));
+
+  const services = servicesMeta.map((meta, index) => ({
+    ...meta,
+    name: t.services[index],
+  }));
+
+  const contactItems = contactMeta.map((meta, index) => ({
+    ...meta,
+    ...t.contactItems[index],
+  }));
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
   };
@@ -114,32 +216,31 @@ function Footer() {
             <div className="mb-4 inline-flex items-center gap-3">
               <span className="h-px w-8 bg-[#D4AF65]" />
               <p className="text-[11px] font-extrabold tracking-[0.3em] text-[#F5C542] sm:text-xs md:text-sm">
-                CREATIVE SIGNAGE. POWERFUL BRANDING.
+                {t.kicker}
               </p>
               <span className="h-px w-8 bg-[#D4AF65]" />
             </div>
 
             <h2 className="font-heading text-2xl font-black leading-tight text-white sm:text-3xl lg:text-4xl">
-              Let&apos;s Build Something
+              {t.headingLine}
               <span className="heading-script ml-2 text-[#F5C542]">
-                Unforgettable.
+                {t.headingHighlight}
               </span>
             </h2>
 
             <p className="mt-4 max-w-xl font-noto-serif text-sm leading-7 text-white/90 sm:text-base sm:leading-8">
-              Transforming ideas into impactful signage and premium branding
-              solutions that make your business stand out everywhere.
+              {t.bannerDesc}
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-bold tracking-[0.14em] text-white/90 sm:text-xs">
               <span className="inline-flex items-center gap-2">
                 <Sparkles size={15} className="text-[#F5C542]" />
-                PREMIUM FABRICATION
+                {t.premiumFab}
               </span>
               <span className="hidden h-3.5 w-px bg-white/40 sm:inline-block" />
               <span className="inline-flex items-center gap-2">
                 <MapPin size={15} className="text-[#F5C542]" />
-                BHAGALPUR, BIHAR
+                {t.locationShort}
               </span>
             </div>
           </div>
@@ -150,7 +251,7 @@ function Footer() {
               to="/contact"
               className="site-button site-button--primary group inline-flex items-center justify-center gap-2.5 rounded-full border border-[#F5C542]/70 bg-gradient-to-r from-[#D4AF37] to-[#F5C542] px-7 py-3.5 text-[11px] font-extrabold uppercase tracking-[0.15em] !text-[#071827] shadow-[0_12px_30px_rgba(0,0,0,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110"
             >
-              <span className="!text-[#071827]">Let&apos;s Work Together</span>
+              <span className="!text-[#071827]">{t.workTogether}</span>
               <ArrowUpRight
                 size={17}
                 className="text-[#071827] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -166,7 +267,7 @@ function Footer() {
                 size={16}
                 className="text-[#F5C542] transition-colors group-hover:text-[#071827]"
               />
-              <span>Call Now</span>
+              <span>{t.callNow}</span>
             </a>
           </div>
         </div>
@@ -186,13 +287,12 @@ function Footer() {
               <div className="mb-6 flex items-center gap-3">
                 <span className="h-6 w-1 rounded-full bg-[#B88E39]" />
                 <h3 className="font-heading text-lg font-black tracking-tight sm:text-xl">
-                  About 123SIGNART
+                  {t.aboutTitle}
                 </h3>
               </div>
 
               <p className="max-w-xs font-noto-serif text-sm leading-7 text-[#0D273E]/65">
-                We transform creative ideas into impactful signage and premium
-                branding solutions that help businesses stand out from the crowd.
+                {t.aboutDesc}
               </p>
 
               <a
@@ -202,7 +302,7 @@ function Footer() {
                 className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#B88E39]/25 bg-[#B88E39]/5 px-3.5 py-2 text-[11px] font-bold text-[#A77A25] transition-all duration-300 hover:border-[#B88E39]/50 hover:bg-[#B88E39]/10 hover:text-[#0D273E]"
               >
                 <MapPin size={14} className="shrink-0" />
-                Serving Bhagalpur, Bihar & nearby areas
+                {t.servingAreas}
                 <ArrowUpRight size={13} className="shrink-0" />
               </a>
 
@@ -212,7 +312,7 @@ function Footer() {
                   className="group inline-flex items-center gap-2.5 rounded-full border border-[#0D273E] bg-[#0D273E] px-5 py-2.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C542] hover:bg-[#F5C542] hover:text-[#0D273E]"
                 >
                   <span className="text-white transition-colors duration-300 group-hover:text-[#0D273E]">
-                    Discover More
+                    {t.discoverMore}
                   </span>
                   <ArrowUpRight
                     size={15}
@@ -227,7 +327,7 @@ function Footer() {
               <div className="mb-6 flex items-center gap-3">
                 <span className="h-6 w-1 rounded-full bg-[#B88E39]" />
                 <h3 className="font-heading text-lg font-black tracking-tight sm:text-xl">
-                  Quick Links
+                  {t.quickLinksTitle}
                 </h3>
               </div>
 
@@ -237,7 +337,7 @@ function Footer() {
 
                   return (
                     <Link
-                      key={item.name}
+                      key={item.path}
                       to={item.path}
                       className="group flex w-fit items-center gap-3 rounded-lg px-2 py-2 text-sm font-medium text-[#0D273E]/70 transition-all duration-300 hover:translate-x-1.5 hover:bg-[#B88E39]/8 hover:text-[#A77A25]"
                     >
@@ -265,17 +365,17 @@ function Footer() {
               <div className="mb-6 flex items-center gap-3">
                 <span className="h-6 w-1 rounded-full bg-[#B88E39]" />
                 <h3 className="font-heading text-lg font-black tracking-tight sm:text-xl">
-                  Our Services
+                  {t.servicesTitle}
                 </h3>
               </div>
 
               <div className="flex flex-col gap-2.5">
-                {services.map((item) => {
+                {services.map((item, index) => {
                   const Icon = item.icon;
 
                   return (
                     <Link
-                      key={item.name}
+                      key={index}
                       to="/services"
                       className="group flex w-fit items-center gap-3 rounded-lg px-2 py-2 text-sm font-medium text-[#0D273E]/70 transition-all duration-300 hover:translate-x-1.5 hover:bg-[#B88E39]/8 hover:text-[#A77A25]"
                     >
@@ -300,17 +400,17 @@ function Footer() {
               <div className="mb-6 flex items-center gap-3">
                 <span className="h-6 w-1 rounded-full bg-[#B88E39]" />
                 <h3 className="font-heading text-lg font-black tracking-tight sm:text-xl">
-                  Get In Touch
+                  {t.contactTitle}
                 </h3>
               </div>
 
               <div className="flex flex-col gap-3.5">
-                {contactItems.map((item) => {
+                {contactItems.map((item, index) => {
                   const Icon = item.icon;
 
                   return (
                     <a
-                      key={item.title}
+                      key={index}
                       href={item.href}
                       target={item.href.startsWith("https") ? "_blank" : undefined}
                       rel={item.href.startsWith("https") ? "noreferrer" : undefined}
@@ -349,17 +449,17 @@ function Footer() {
               {/* 1. LOGO CARD */}
               <Link
                 to="/"
-                aria-label="123SIGNART Home"
+                aria-label={t.logoAria}
                 className="group flex min-h-[135px] flex-col items-center justify-center rounded-2xl border border-[#B88E39]/25 bg-gradient-to-br from-white via-[#FBF8F1] to-[#F3ECDD] px-6 py-5 text-center shadow-[0_8px_24px_rgba(13,39,62,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#B88E39]/50 hover:shadow-[0_14px_30px_rgba(13,39,62,0.11)]"
               >
                 <img
                   src="/images/logo/123signart-footer-logo.png"
-                  alt="123SIGNART — All Work Advance Solution"
+                  alt={t.logoAlt}
                   loading="lazy"
                   className="h-14 w-auto max-w-[230px] object-contain drop-shadow-[0_4px_10px_rgba(13,39,62,0.16)] transition-transform duration-500 group-hover:scale-105 sm:h-16"
                 />
                 <span className="mt-2.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#0D273E]/50">
-                  All Work Advance Solution
+                  {t.logoTagline}
                 </span>
               </Link>
 
@@ -370,12 +470,12 @@ function Footer() {
                 </span>
                 <div>
                   <p className="text-xs font-extrabold uppercase tracking-wider text-[#0D273E]">
-                    Working Hours
+                    {t.workingHoursTitle}
                   </p>
                   <p className="mt-1.5 text-xs leading-6 text-[#0D273E]/65">
-                    Monday – Saturday
+                    {t.workingDays}
                     <br />
-                    Contact us for project assistance.
+                    {t.workingAssist}
                   </p>
                 </div>
               </div>
@@ -392,7 +492,7 @@ function Footer() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-extrabold uppercase tracking-wider text-[#0D273E] transition-colors group-hover:text-[#A77A25]">
-                    Our Location
+                    {t.ourLocationTitle}
                   </p>
                   <p className="mt-1.5 text-xs leading-5 text-[#0D273E]/65">
                     {SITE_CONTACT.address}
@@ -415,14 +515,15 @@ function Footer() {
         <div className="mx-auto flex max-w-[1500px] flex-col items-center justify-between gap-5 px-5 py-6 text-[11px] text-white/65 sm:flex-row md:px-10">
           <p className="text-center sm:text-left">
             © {new Date().getFullYear()}{" "}
-            <span className="font-bold text-[#F5C542]">123SIGNART</span>. All rights reserved.
+            <span className="font-bold text-[#F5C542]">123SIGNART</span>.{" "}
+            {t.rightsReserved}
           </p>
 
           <Link
             to="/contact"
             className="group inline-flex items-center gap-2 font-extrabold uppercase tracking-[0.12em] text-white transition-colors hover:text-[#F5C542]"
           >
-            Let's Create Something Amazing
+            {t.createAmazing}
             <ArrowRight
               size={15}
               className="text-[#F5C542] transition-transform duration-300 group-hover:translate-x-1.5"
@@ -430,12 +531,12 @@ function Footer() {
           </Link>
 
           <div className="flex items-center gap-4">
-            <p className="hidden sm:block">Based in Bhagalpur, Bihar</p>
+            <p className="hidden sm:block">{t.basedIn}</p>
 
             <button
               type="button"
               onClick={scrollToTop}
-              aria-label="Back to top"
+              aria-label={t.backToTop}
               className="group flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C542] hover:bg-[#F5C542] hover:text-[#071827]"
             >
               <ArrowUp

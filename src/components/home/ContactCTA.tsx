@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent } from 'react'
 import {
   ArrowUpRight,
   Phone,
@@ -15,42 +15,153 @@ import {
   Layers3,
   Handshake,
   ExternalLink,
-} from "lucide-react";
-import { SITE_CONTACT } from "../../data/site";
+} from 'lucide-react'
+import { SITE_CONTACT } from '../../data/site'
+import { useLanguage } from '../../i18n/LanguageContext'
 
-const services = [
-  "Flex & Digital Printing",
-  "Banner Printing",
-  "Acrylic Letters & Boards",
-  "3D LED Letters",
-  "Glow Sign Boards",
-  "ACP Fabrication & Elevation",
-  "Neon Signs",
-  "Metal & Steel Letters",
-  "Vinyl Printing",
-  "Visiting Cards",
-  "Name Plates",
-  "Laser & CNC Cutting",
-  "Other Requirements",
-];
+const translations = {
+  en: {
+    services: [
+      'Flex & Digital Printing',
+      'Banner Printing',
+      'Acrylic Letters & Boards',
+      '3D LED Letters',
+      'Glow Sign Boards',
+      'ACP Fabrication & Elevation',
+      'Neon Signs',
+      'Metal & Steel Letters',
+      'Vinyl Printing',
+      'Visiting Cards',
+      'Name Plates',
+      'Laser & CNC Cutting',
+      'Other Requirements',
+    ],
+    kicker: 'GET IN TOUCH',
+    headingLine1: "Let's Bring Your",
+    headingLine2: 'Signage Idea ',
+    headingHighlight: 'to Life.',
+    subheading:
+      'Share your requirements with us and our team will get back to you with the best solution for your brand.',
+    nameLabel: 'Your Name',
+    namePlaceholder: 'Enter your name',
+    phoneLabel: 'Phone Number',
+    phonePlaceholder: 'Enter phone number',
+    emailLabel: 'Email Address',
+    emailPlaceholder: 'Enter email address',
+    serviceLabel: 'Select Service',
+    servicePlaceholder: 'Select a service',
+    requirementLabel: 'Tell Us About Your Requirements',
+    requirementPlaceholder: 'Describe your project or requirements...',
+    sendEnquiry: 'Send Enquiry',
+    benefits: [
+      'Quick Response',
+      'Project Consultation',
+      'Custom Solutions',
+      'Expert Support',
+    ],
+    contactKicker: 'CONTACT INFORMATION',
+    contactHeading: "Let's Connect.",
+    contactSubheading:
+      'Have questions? Our team is ready to discuss your next signage project.',
+    callTitle: 'Call Us',
+    callDesc: 'Talk to our signage experts.',
+    whatsappTitle: 'Chat on WhatsApp',
+    whatsappValue: 'Get Instant Response',
+    whatsappDesc: 'Share your project details directly.',
+    emailTitle: 'Email Enquiry',
+    emailDesc: 'Write to us about your project.',
+    hoursTitle: 'Working Hours',
+    hoursValue: "We're Here to Help",
+    hoursDesc: 'Contact us to discuss your project.',
+    brandStripDesc: 'Premium Signage & Branding Solutions · Bhagalpur, Bihar',
+    closeAria: 'Close popup',
+    successTitle: 'Enquiry Prepared!',
+    successDesc:
+      'Your enquiry details are ready. WhatsApp has been opened so you can send your requirements to our team.',
+    gotIt: 'Got It',
+  },
+  hi: {
+    services: [
+      'फ्लेक्स और डिजिटल प्रिंटिंग',
+      'बैनर प्रिंटिंग',
+      'एक्रिलिक लेटर्स और बोर्ड्स',
+      '3D LED लेटर्स',
+      'ग्लो साइन बोर्ड्स',
+      'ACP फैब्रिकेशन और एलिवेशन',
+      'नियॉन साइन्स',
+      'मेटल और स्टील लेटर्स',
+      'विनाइल प्रिंटिंग',
+      'विजिटिंग कार्ड्स',
+      'नेम प्लेट्स',
+      'लेजर और CNC कटिंग',
+      'अन्य आवश्यकताएं',
+    ],
+    kicker: 'संपर्क करें',
+    headingLine1: 'अपने साइनेज आइडिया को',
+    headingLine2: '',
+    headingHighlight: 'जीवन दें।',
+    subheading:
+      'अपनी आवश्यकताएं हमारे साथ साझा करें और हमारी टीम आपके ब्रांड के लिए सर्वोत्तम समाधान के साथ आपसे संपर्क करेगी।',
+    nameLabel: 'आपका नाम',
+    namePlaceholder: 'अपना नाम दर्ज करें',
+    phoneLabel: 'फोन नंबर',
+    phonePlaceholder: 'फोन नंबर दर्ज करें',
+    emailLabel: 'ईमेल पता',
+    emailPlaceholder: 'ईमेल पता दर्ज करें',
+    serviceLabel: 'सेवा चुनें',
+    servicePlaceholder: 'एक सेवा चुनें',
+    requirementLabel: 'अपनी आवश्यकताएं बताएं',
+    requirementPlaceholder: 'अपने प्रोजेक्ट या आवश्यकताओं का वर्णन करें...',
+    sendEnquiry: 'पूछताछ भेजें',
+    benefits: [
+      'त्वरित प्रतिक्रिया',
+      'प्रोजेक्ट परामर्श',
+      'कस्टम समाधान',
+      'विशेषज्ञ सहायता',
+    ],
+    contactKicker: 'संपर्क जानकारी',
+    contactHeading: 'आइए जुड़ें।',
+    contactSubheading:
+      'कोई सवाल है? हमारी टीम आपके अगले साइनेज प्रोजेक्ट पर चर्चा करने के लिए तैयार है।',
+    callTitle: 'कॉल करें',
+    callDesc: 'हमारे साइनेज विशेषज्ञों से बात करें।',
+    whatsappTitle: 'व्हाट्सएप पर चैट करें',
+    whatsappValue: 'तुरंत जवाब पाएं',
+    whatsappDesc: 'अपने प्रोजेक्ट की जानकारी सीधे साझा करें।',
+    emailTitle: 'ईमेल पूछताछ',
+    emailDesc: 'अपने प्रोजेक्ट के बारे में हमें लिखें।',
+    hoursTitle: 'कार्य समय',
+    hoursValue: 'हम मदद के लिए यहाँ हैं',
+    hoursDesc: 'अपने प्रोजेक्ट पर चर्चा करने के लिए संपर्क करें।',
+    brandStripDesc: 'प्रीमियम साइनेज और ब्रांडिंग समाधान · भागलपुर, बिहार',
+    closeAria: 'पॉपअप बंद करें',
+    successTitle: 'पूछताछ तैयार!',
+    successDesc:
+      'आपकी पूछताछ की जानकारी तैयार है। WhatsApp खोल दिया गया है ताकि आप अपनी आवश्यकताएं हमारी टीम को भेज सकें।',
+    gotIt: 'समझ गया',
+  },
+} as const
 
 export default function ContactCTA() {
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    service: "",
-    message: "",
-  });
+  const { language } = useLanguage()
+  const t = translations[language === 'hi' ? 'hi' : 'en']
 
-  const [showSuccess, setShowSuccess] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    service: '',
+    message: '',
+  })
+
+  const [showSuccess, setShowSuccess] = useState(false)
 
   const updateField = (field: keyof typeof formData, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
-  };
+    setFormData((prev) => ({ ...prev, [field]: value }))
+  }
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+    e.preventDefault()
 
     const message = `
 Hello 123SIGNART!
@@ -62,28 +173,22 @@ Service: ${formData.service}
 
 Requirements:
 ${formData.message}
-    `;
+    `
 
-    const whatsappUrl = `${SITE_CONTACT.whatsapp}?text=${encodeURIComponent(message)}`;
-
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-    setShowSuccess(true);
+    const whatsappUrl = `${SITE_CONTACT.whatsapp}?text=${encodeURIComponent(message)}`
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
+    setShowSuccess(true)
 
     setFormData({
-      name: "",
-      phone: "",
-      email: "",
-      service: "",
-      message: "",
-    });
-  };
+      name: '',
+      phone: '',
+      email: '',
+      service: '',
+      message: '',
+    })
+  }
 
-  const benefits = [
-    { icon: Zap, title: "Quick Response" },
-    { icon: ShieldCheck, title: "Project Consultation" },
-    { icon: Layers3, title: "Custom Solutions" },
-    { icon: Handshake, title: "Expert Support" },
-  ];
+  const benefitIcons = [Zap, ShieldCheck, Layers3, Handshake]
 
   return (
     <section className="relative isolate overflow-hidden bg-[#FAF8F3] py-16 text-[#0D273E] md:py-20 lg:py-24">
@@ -101,22 +206,21 @@ ${formData.message}
             <div className="mb-4 flex items-center gap-3">
               <span className="h-[3px] w-9 rounded-full bg-[#B88E39]" />
               <span className="text-[11px] font-extrabold uppercase tracking-[0.26em] text-[#A77B24]">
-                GET IN TOUCH
+                {t.kicker}
               </span>
             </div>
 
             <h2 className="font-heading max-w-xl text-4xl font-black leading-[1.08] tracking-tight text-[#0D273E] sm:text-5xl lg:text-[54px]">
-              Let&apos;s Bring Your
+              {t.headingLine1}
               <br />
-              Signage Idea{" "}
+              {t.headingLine2}{' '}
               <span className="heading-script font-normal text-[#B88E39]">
-                to Life.
+                {t.headingHighlight}
               </span>
             </h2>
 
             <p className="font-noto-serif mt-4 max-w-lg text-sm leading-7 text-[#536170] md:text-[15px]">
-              Share your requirements with us and our team will get back to you
-              with the best solution for your brand.
+              {t.subheading}
             </p>
 
             {/* FORM CARD */}
@@ -128,7 +232,7 @@ ${formData.message}
                 {/* NAME */}
                 <div>
                   <label className="mb-2 block text-xs font-bold text-[#0D273E]">
-                    Your Name <span className="text-[#B88E39]">*</span>
+                    {t.nameLabel} <span className="text-[#B88E39]">*</span>
                   </label>
                   <div className="relative">
                     <UserRound
@@ -138,9 +242,9 @@ ${formData.message}
                     <input
                       type="text"
                       required
-                      placeholder="Enter your name"
+                      placeholder={t.namePlaceholder}
                       value={formData.name}
-                      onChange={(e) => updateField("name", e.target.value)}
+                      onChange={(e) => updateField('name', e.target.value)}
                       className="h-12 w-full rounded-xl border border-[#DCE1E6] bg-[#FCFBF8] pl-11 pr-3 text-sm text-[#0D273E] outline-none transition-all placeholder:text-[#939DA7] focus:border-[#B88E39] focus:bg-white focus:ring-2 focus:ring-[#B88E39]/15"
                     />
                   </div>
@@ -149,7 +253,7 @@ ${formData.message}
                 {/* PHONE */}
                 <div>
                   <label className="mb-2 block text-xs font-bold text-[#0D273E]">
-                    Phone Number <span className="text-[#B88E39]">*</span>
+                    {t.phoneLabel} <span className="text-[#B88E39]">*</span>
                   </label>
                   <div className="relative">
                     <Phone
@@ -160,9 +264,9 @@ ${formData.message}
                       type="tel"
                       required
                       pattern="[0-9+\s-]{10,15}"
-                      placeholder="Enter phone number"
+                      placeholder={t.phonePlaceholder}
                       value={formData.phone}
-                      onChange={(e) => updateField("phone", e.target.value)}
+                      onChange={(e) => updateField('phone', e.target.value)}
                       className="h-12 w-full rounded-xl border border-[#DCE1E6] bg-[#FCFBF8] pl-11 pr-3 text-sm text-[#0D273E] outline-none transition-all placeholder:text-[#939DA7] focus:border-[#B88E39] focus:bg-white focus:ring-2 focus:ring-[#B88E39]/15"
                     />
                   </div>
@@ -171,7 +275,7 @@ ${formData.message}
                 {/* EMAIL */}
                 <div>
                   <label className="mb-2 block text-xs font-bold text-[#0D273E]">
-                    Email Address
+                    {t.emailLabel}
                   </label>
                   <div className="relative">
                     <Mail
@@ -180,9 +284,9 @@ ${formData.message}
                     />
                     <input
                       type="email"
-                      placeholder="Enter email address"
+                      placeholder={t.emailPlaceholder}
                       value={formData.email}
-                      onChange={(e) => updateField("email", e.target.value)}
+                      onChange={(e) => updateField('email', e.target.value)}
                       className="h-12 w-full rounded-xl border border-[#DCE1E6] bg-[#FCFBF8] pl-11 pr-3 text-sm text-[#0D273E] outline-none transition-all placeholder:text-[#939DA7] focus:border-[#B88E39] focus:bg-white focus:ring-2 focus:ring-[#B88E39]/15"
                     />
                   </div>
@@ -191,7 +295,7 @@ ${formData.message}
                 {/* SERVICE */}
                 <div>
                   <label className="mb-2 block text-xs font-bold text-[#0D273E]">
-                    Select Service <span className="text-[#B88E39]">*</span>
+                    {t.serviceLabel} <span className="text-[#B88E39]">*</span>
                   </label>
                   <div className="relative">
                     <LayoutGrid
@@ -201,13 +305,13 @@ ${formData.message}
                     <select
                       required
                       value={formData.service}
-                      onChange={(e) => updateField("service", e.target.value)}
+                      onChange={(e) => updateField('service', e.target.value)}
                       className="h-12 w-full appearance-none rounded-xl border border-[#DCE1E6] bg-[#FCFBF8] pl-11 pr-10 text-sm text-[#0D273E] outline-none transition-all focus:border-[#B88E39] focus:bg-white focus:ring-2 focus:ring-[#B88E39]/15"
                     >
                       <option value="" disabled>
-                        Select a service
+                        {t.servicePlaceholder}
                       </option>
-                      {services.map((service) => (
+                      {t.services.map((service) => (
                         <option key={service} value={service}>
                           {service}
                         </option>
@@ -224,15 +328,15 @@ ${formData.message}
               {/* MESSAGE */}
               <div className="mt-4">
                 <label className="mb-2 block text-xs font-bold text-[#0D273E]">
-                  Tell Us About Your Requirements{" "}
+                  {t.requirementLabel}{' '}
                   <span className="text-[#B88E39]">*</span>
                 </label>
                 <textarea
                   required
                   rows={4}
-                  placeholder="Describe your project or requirements..."
+                  placeholder={t.requirementPlaceholder}
                   value={formData.message}
-                  onChange={(e) => updateField("message", e.target.value)}
+                  onChange={(e) => updateField('message', e.target.value)}
                   className="w-full resize-y rounded-xl border border-[#DCE1E6] bg-[#FCFBF8] p-4 text-sm leading-6 text-[#0D273E] outline-none transition-all placeholder:text-[#939DA7] focus:border-[#B88E39] focus:bg-white focus:ring-2 focus:ring-[#B88E39]/15"
                 />
               </div>
@@ -242,7 +346,7 @@ ${formData.message}
                 type="submit"
                 className="group mt-5 flex min-h-[54px] w-full items-center justify-between overflow-hidden rounded-full bg-[#0D273E] pl-7 text-xs font-extrabold uppercase tracking-[0.16em] !text-white shadow-[0_10px_28px_rgba(13,39,62,0.20)] transition-all duration-300 hover:bg-[#163754]"
               >
-                <span className="!text-white">Send Enquiry</span>
+                <span className="!text-white">{t.sendEnquiry}</span>
                 <span className="mr-1 flex h-[44px] w-[56px] items-center justify-center rounded-full bg-[#D5A83F] !text-[#0D273E] transition-all duration-300 group-hover:w-[64px] group-hover:brightness-110">
                   <ArrowUpRight
                     size={21}
@@ -254,18 +358,18 @@ ${formData.message}
 
             {/* BENEFITS STRIP */}
             <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-4">
-              {benefits.map((item) => {
-                const Icon = item.icon;
+              {t.benefits.map((title, index) => {
+                const Icon = benefitIcons[index]
                 return (
-                  <div key={item.title} className="flex items-center gap-2.5">
+                  <div key={title} className="flex items-center gap-2.5">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#B88E39]/25 bg-[#B88E39]/10 text-[#B88E39]">
                       <Icon size={16} strokeWidth={1.9} />
                     </span>
                     <p className="text-xs font-bold leading-4 text-[#0D273E]">
-                      {item.title}
+                      {title}
                     </p>
                   </div>
-                );
+                )
               })}
             </div>
           </div>
@@ -273,16 +377,15 @@ ${formData.message}
           {/* ── RIGHT: CONTACT INFORMATION ───────────────── */}
           <div className="min-w-0 lg:pt-1">
             <p className="text-[11px] font-extrabold uppercase tracking-[0.26em] text-[#A77B24]">
-              CONTACT INFORMATION
+              {t.contactKicker}
             </p>
 
             <h3 className="font-heading mt-3 text-3xl font-black leading-tight text-[#0D273E] sm:text-4xl">
-              Let&apos;s Connect.
+              {t.contactHeading}
             </h3>
 
             <p className="font-noto-serif mt-3 max-w-md text-sm leading-7 text-[#5B6675]">
-              Have questions? Our team is ready to discuss your next signage
-              project.
+              {t.contactSubheading}
             </p>
 
             <div className="mt-7 space-y-4">
@@ -296,16 +399,16 @@ ${formData.message}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[11px] font-medium text-white/70">
-                    Call Us
+                    {t.callTitle}
                   </span>
                   <span
                     className="mt-1 block text-base font-bold !text-white"
-                    style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}
+                    style={{ color: '#FFFFFF', WebkitTextFillColor: '#FFFFFF' }}
                   >
                     {SITE_CONTACT.phoneDisplay}
                   </span>
                   <span className="mt-1 block text-xs text-white/70">
-                    Talk to our signage experts.
+                    {t.callDesc}
                   </span>
                 </span>
                 <ArrowUpRight
@@ -326,13 +429,13 @@ ${formData.message}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[11px] font-medium text-[#87919B]">
-                    Chat on WhatsApp
+                    {t.whatsappTitle}
                   </span>
                   <span className="mt-1 block text-base font-bold text-[#0D273E]">
-                    Get Instant Response
+                    {t.whatsappValue}
                   </span>
                   <span className="mt-1 block text-xs text-[#74808C]">
-                    Share your project details directly.
+                    {t.whatsappDesc}
                   </span>
                 </span>
                 <ArrowUpRight
@@ -351,13 +454,13 @@ ${formData.message}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[11px] font-medium text-[#87919B]">
-                    Email Enquiry
+                    {t.emailTitle}
                   </span>
                   <span className="mt-1 block break-all text-base font-bold text-[#0D273E]">
                     {SITE_CONTACT.email}
                   </span>
                   <span className="mt-1 block text-xs text-[#74808C]">
-                    Write to us about your project.
+                    {t.emailDesc}
                   </span>
                 </span>
                 <ArrowUpRight
@@ -373,13 +476,13 @@ ${formData.message}
                 </span>
                 <div>
                   <p className="text-[11px] font-medium text-[#87919B]">
-                    Working Hours
+                    {t.hoursTitle}
                   </p>
                   <p className="mt-1 text-base font-bold text-[#0D273E]">
-                    We&apos;re Here to Help
+                    {t.hoursValue}
                   </p>
                   <p className="mt-1 text-xs text-[#74808C]">
-                    Contact us to discuss your project.
+                    {t.hoursDesc}
                   </p>
                 </div>
               </div>
@@ -399,7 +502,7 @@ ${formData.message}
                     123SIGNART
                   </p>
                   <p className="mt-0.5 text-[11px] text-[#66717C]">
-                    Premium Signage &amp; Branding Solutions · Bhagalpur, Bihar
+                    {t.brandStripDesc}
                   </p>
                 </div>
                 <ExternalLink
@@ -419,7 +522,7 @@ ${formData.message}
             <button
               type="button"
               onClick={() => setShowSuccess(false)}
-              aria-label="Close popup"
+              aria-label={t.closeAria}
               className="absolute right-4 top-4 rounded-full p-2 text-[#64748B] transition hover:bg-gray-100 hover:text-[#0D273E]"
             >
               <X size={19} />
@@ -430,12 +533,11 @@ ${formData.message}
             </div>
 
             <h3 className="font-heading mt-5 text-2xl font-black text-[#0D273E]">
-              Enquiry Prepared!
+              {t.successTitle}
             </h3>
 
             <p className="mx-auto mt-3 max-w-xs text-sm leading-6 text-[#647180]">
-              Your enquiry details are ready. WhatsApp has been opened so you can
-              send your requirements to our team.
+              {t.successDesc}
             </p>
 
             <button
@@ -443,11 +545,11 @@ ${formData.message}
               onClick={() => setShowSuccess(false)}
               className="mt-6 w-full rounded-full bg-[#0D273E] px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.14em] !text-white transition hover:bg-[#163754]"
             >
-              Got It
+              {t.gotIt}
             </button>
           </div>
         </div>
       )}
     </section>
-  );
+  )
 }

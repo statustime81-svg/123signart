@@ -1,8 +1,39 @@
 import { ArrowDown, ArrowUpRight, Sparkles, MapPin } from 'lucide-react'
+import { useLanguage } from '../../i18n/LanguageContext'
+
+const translations = {
+  en: {
+    kicker: 'GET IN TOUCH',
+    headingLine: "Let's Create",
+    headingHighlight: 'Something Bold.',
+    description:
+      'Have a signage or branding project in mind? Tell us what you are looking for. Our team is ready to turn your ideas into something remarkable.',
+    badge: "LET'S BUILD YOUR BRAND",
+    cta: 'DISCUSS YOUR PROJECT',
+    breadcrumb: '123SIGNART / CONTACT',
+    location: 'BHAGALPUR, BIHAR',
+    startConversation: 'START A CONVERSATION',
+  },
+  hi: {
+    kicker: 'संपर्क करें',
+    headingLine: 'आइए बनाएं कुछ',
+    headingHighlight: 'बोल्ड और शानदार।',
+    description:
+      'क्या आपके मन में कोई साइनेज या ब्रांडिंग प्रोजेक्ट है? हमें बताएं आप क्या ढूंढ रहे हैं। हमारी टीम आपके विचारों को कुछ यादगार बनाने के लिए तैयार है।',
+    badge: 'आइए आपका ब्रांड बनाएं',
+    cta: 'अपने प्रोजेक्ट पर चर्चा करें',
+    breadcrumb: '123SIGNART / संपर्क',
+    location: 'भागलपुर, बिहार',
+    startConversation: 'बातचीत शुरू करें',
+  },
+} as const
 
 function ContactHero() {
+  const { language } = useLanguage()
+  const t = translations[language === 'hi' ? 'hi' : 'en']
+
   return (
-    <section className="relative isolate overflow-hidden bg-white px-5 py-20 sm:px-8 md:px-12 md:py-24 lg:px-20">
+    <section className="relative isolate overflow-hidden bg-white px-5 py-20 text-[#0D273E] sm:px-8 md:px-12 md:py-24 lg:px-20">
       <style>{`
         @keyframes contactReveal {
           from {
@@ -61,23 +92,21 @@ function ContactHero() {
           <div className="contact-reveal mb-7 flex items-center gap-3">
             <span className="h-[2px] w-10 bg-[#B88E39]" />
             <span className="text-[10px] font-extrabold tracking-[.35em] text-[#B88E39]">
-              GET IN TOUCH
+              {t.kicker}
             </span>
           </div>
 
-          <h1 className="contact-reveal max-w-5xl text-[clamp(3.5rem,8vw,7.5rem)] font-black uppercase leading-[.9] tracking-[-.065em] text-[#0D273E]">
-            Let's Create
+          <h1 className="contact-reveal font-heading max-w-5xl text-[clamp(3.2rem,7.5vw,7rem)] font-black uppercase leading-[.92] tracking-[-.055em] text-[#0D273E]">
+            {t.headingLine}
             <span className="heading-script block text-[#B88E39]">
-              Something Bold.
+              {t.headingHighlight}
             </span>
           </h1>
 
           <div className="contact-line mt-8 h-[3px] w-28 bg-[#B88E39]" />
 
-          <p className="contact-reveal mt-7 max-w-xl text-sm leading-8 text-slate-500 md:text-base">
-            Have a signage or branding project in mind? Tell us
-            what you are looking for. Our team is ready to turn
-            your ideas into something remarkable.
+          <p className="contact-reveal font-noto-serif mt-7 max-w-xl text-sm leading-8 text-slate-500 md:text-base">
+            {t.description}
           </p>
         </div>
 
@@ -85,15 +114,15 @@ function ContactHero() {
           <div className="flex items-center gap-3 rounded-full border border-[#B88E39]/20 bg-[#F8F8F6] px-5 py-3">
             <Sparkles size={17} className="text-[#B88E39]" />
             <span className="text-[10px] font-extrabold tracking-[.18em] text-[#0D273E]">
-              LET'S BUILD YOUR BRAND
+              {t.badge}
             </span>
           </div>
 
           <a
             href="#enquiry-form"
-            className="site-button site-button--secondary group inline-flex items-center gap-4 rounded-sm bg-[#0D273E] px-7 py-5 text-xs font-extrabold tracking-[.16em] text-white shadow-lg shadow-[#0D273E]/10 transition-all duration-300 hover:-translate-y-1 hover:bg-[#B88E39] hover:shadow-xl"
+            className="site-button site-button--secondary group inline-flex items-center gap-4 rounded-full bg-[#0D273E] px-7 py-5 text-xs font-extrabold tracking-[.16em] !text-white shadow-lg shadow-[#0D273E]/10 transition-all duration-300 hover:-translate-y-1 hover:bg-[#B88E39] hover:shadow-xl"
           >
-            DISCUSS YOUR PROJECT
+            {t.cta}
             <ArrowUpRight
               size={18}
               className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
@@ -104,7 +133,7 @@ function ContactHero() {
 
       <div className="relative mx-auto mt-16 flex max-w-[1450px] items-center justify-between border-t border-[#0D273E]/10 pt-6">
         <span className="text-[9px] font-bold tracking-[.25em] text-slate-400">
-          123SIGNART / CONTACT
+          {t.breadcrumb}
         </span>
 
         <div className="flex flex-wrap items-center justify-end gap-4">
@@ -115,10 +144,10 @@ function ContactHero() {
             className="inline-flex items-center gap-2 text-[9px] font-bold tracking-[.12em] text-[#A77A25] transition-colors hover:text-[#0D273E]"
           >
             <MapPin size={14} />
-            BHAGALPUR, BIHAR
+            {t.location}
           </a>
           <div className="flex items-center gap-3 text-[9px] font-extrabold tracking-[.2em] text-[#0D273E]">
-            START A CONVERSATION
+            {t.startConversation}
             <ArrowDown size={15} className="text-[#B88E39]" />
           </div>
         </div>

@@ -14,17 +14,64 @@ import {
 import { useLanguage } from '../../i18n/LanguageContext'
 
 const navLinks = [
-  { name: 'Home', path: '/' },
-  { name: 'Services', path: '/services' },
-  { name: 'Our Work', path: '/portfolio' },
-  { name: 'Images', path: '/images' },
-  { name: 'About Us', path: '/about' },
-  { name: 'Our Process', path: '/process' },
-  { name: 'Contact', path: '/contact' },
-]
+  { key: 'home', path: '/' },
+  { key: 'services', path: '/services' },
+  { key: 'ourWork', path: '/portfolio' },
+  { key: 'images', path: '/images' },
+  { key: 'about', path: '/about' },
+  { key: 'process', path: '/process' },
+  { key: 'contact', path: '/contact' },
+] as const
 
 const CONTACT_PHONE = '+919631902929'
 const WHATSAPP_URL = 'https://wa.me/919631902929'
+
+const translations = {
+  en: {
+    home: 'Home',
+    services: 'Services',
+    ourWork: 'Our Work',
+    images: 'Images',
+    about: 'About Us',
+    process: 'Our Process',
+    contact: 'Contact',
+    getQuote: 'Get a Quote',
+    quote: 'Quote',
+    callUs: 'Call Us',
+    whatsapp: 'WhatsApp',
+    english: 'English',
+    hindi: 'Hindi',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    chooseLanguage: 'Choose language',
+    callAria: 'Call 123SIGNART',
+    whatsappAria: 'Chat with 123SIGNART on WhatsApp',
+    homeAria: '123SIGNART Home',
+    logoAlt: '123SIGNART — All Work Advance Solution',
+  },
+  hi: {
+    home: 'होम',
+    services: 'सेवाएं',
+    ourWork: 'हमारा काम',
+    images: 'तस्वीरें',
+    about: 'हमारे बारे में',
+    process: 'हमारी प्रक्रिया',
+    contact: 'संपर्क',
+    getQuote: 'कोटेशन लें',
+    quote: 'कोट',
+    callUs: 'कॉल करें',
+    whatsapp: 'व्हाट्सएप',
+    english: 'अंग्रेजी',
+    hindi: 'हिंदी',
+    openMenu: 'मेनू खोलें',
+    closeMenu: 'मेनू बंद करें',
+    chooseLanguage: 'भाषा चुनें',
+    callAria: '123SIGNART को कॉल करें',
+    whatsappAria: 'व्हाट्सएप पर 123SIGNART से चैट करें',
+    homeAria: '123SIGNART होम',
+    logoAlt: '123SIGNART — All Work Advance Solution',
+  },
+} as const
 
 function Navbar() {
   const location = useLocation()
@@ -34,6 +81,8 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [languageOpen, setLanguageOpen] = useState(false)
   const { language, setLanguage } = useLanguage()
+
+  const t = translations[language === 'hi' ? 'hi' : 'en']
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 30)
@@ -79,7 +128,7 @@ function Navbar() {
                 isActive(item.path) ? 'text-[#B88E39]' : 'text-[#0A1628]/85'
               }`}
             >
-              {item.name}
+              {t[item.key]}
               {isActive(item.path) && (
                 <motion.span
                   layoutId="navbar-active"
@@ -94,7 +143,7 @@ function Navbar() {
         <button
           type="button"
           onClick={() => setMenuOpen((open) => !open)}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-label={menuOpen ? t.closeMenu : t.openMenu}
           aria-expanded={menuOpen}
           className="flex h-9 w-9 items-center justify-center rounded-full border border-[#0A1628]/20 text-[#0A1628] transition-all duration-300 hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-white sm:h-10 sm:w-10 xl:hidden"
         >
@@ -104,7 +153,7 @@ function Navbar() {
         {/* Center brand logo (image) */}
         <Link
           to="/"
-          aria-label="123SIGNART Home"
+          aria-label={t.homeAria}
           onClick={(event) => {
             setMenuOpen(false)
             if (location.pathname === '/' && !location.hash) {
@@ -116,7 +165,7 @@ function Navbar() {
         >
           <img
             src="/images/logo/123signart-footer-logo.png"
-            alt="123SIGNART — All Work Advance Solution"
+            alt={t.logoAlt}
             className={`w-auto object-contain transition-all duration-300 ${
               scrolled ? 'h-10 sm:h-12' : 'h-12 sm:h-14'
             }`}
@@ -130,7 +179,7 @@ function Navbar() {
             <button
               type="button"
               onClick={() => setLanguageOpen((open) => !open)}
-              aria-label={language === 'en' ? 'Choose language' : 'भाषा चुनें'}
+              aria-label={t.chooseLanguage}
               aria-expanded={languageOpen}
               className="group flex h-9 items-center justify-center gap-1.5 rounded-full border border-[#D4AF37]/55 bg-white px-2.5 text-[10px] font-extrabold tracking-wide text-[#0A1628] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C542] hover:bg-[#F5C542] hover:text-[#0A1628] sm:h-10 sm:px-3"
             >
@@ -159,7 +208,7 @@ function Navbar() {
                     }}
                     className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-xs font-semibold text-[#0A1628] transition-colors hover:bg-[#F5C542]/15 hover:text-[#B88E39]"
                   >
-                    <span>English</span>
+                    <span>{t.english}</span>
                     {language === 'en' && <Check size={15} className="text-[#B88E39]" />}
                   </button>
                   <button
@@ -170,7 +219,7 @@ function Navbar() {
                     }}
                     className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-xs font-semibold text-[#0A1628] transition-colors hover:bg-[#F5C542]/15 hover:text-[#B88E39]"
                   >
-                    <span>Hindi</span>
+                    <span>{t.hindi}</span>
                     {language === 'hi' && <Check size={15} className="text-[#B88E39]" />}
                   </button>
                 </motion.div>
@@ -180,8 +229,8 @@ function Navbar() {
 
           <a
             href={`tel:${CONTACT_PHONE}`}
-            aria-label="Call 123SIGNART"
-            title="Call 123SIGNART"
+            aria-label={t.callAria}
+            title={t.callAria}
             className="group flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D4AF37]/55 bg-white text-[#B88E39] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C542] hover:bg-[#F5C542] hover:text-[#0A1628] hover:shadow-[0_5px_20px_rgba(212,175,55,.25)] sm:h-10 sm:w-10"
           >
             <Phone
@@ -195,8 +244,8 @@ function Navbar() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Chat with 123SIGNART on WhatsApp"
-            title="WhatsApp 123SIGNART"
+            aria-label={t.whatsappAria}
+            title={t.whatsappAria}
             className="group flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-emerald-500/50 bg-white text-emerald-600 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-500 hover:bg-emerald-500 hover:text-white hover:shadow-[0_5px_20px_rgba(16,185,129,.25)] sm:h-10 sm:w-10"
           >
             <MessageCircle
@@ -216,8 +265,8 @@ function Navbar() {
             }}
             className="site-button site-button--primary site-button--compact group ml-0.5 flex h-9 shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F5C542] px-2.5 text-[8px] font-extrabold uppercase tracking-[.06em] text-[#0A1628] shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_7px_22px_rgba(212,175,55,.35)] sm:ml-1 sm:h-10 sm:gap-1.5 sm:px-5 sm:text-[10px]"
           >
-            <span className="sm:hidden">Quote</span>
-            <span className="hidden sm:inline">Get a Quote</span>
+            <span className="sm:hidden">{t.quote}</span>
+            <span className="hidden sm:inline">{t.getQuote}</span>
             <ArrowUpRight
               size={13}
               className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -253,7 +302,7 @@ function Navbar() {
                     isActive(item.path) ? 'text-[#B88E39]' : 'text-[#0A1628]/85'
                   }`}
                 >
-                  {item.name}
+                  {t[item.key]}
                   <ArrowUpRight size={16} />
                 </Link>
               ))}
@@ -263,7 +312,7 @@ function Navbar() {
                   href={`tel:${CONTACT_PHONE}`}
                   className="flex items-center justify-center gap-2 rounded-full border border-[#D4AF37]/50 px-4 py-3 text-xs font-bold text-[#B88E39] transition hover:bg-[#D4AF37] hover:text-white"
                 >
-                  <Phone size={15} /> Call Us
+                  <Phone size={15} /> {t.callUs}
                 </a>
                 <a
                   href={WHATSAPP_URL}
@@ -271,7 +320,7 @@ function Navbar() {
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 rounded-full border border-emerald-500/50 px-4 py-3 text-xs font-bold text-emerald-600 transition hover:bg-emerald-500 hover:text-white"
                 >
-                  <MessageCircle size={16} /> WhatsApp
+                  <MessageCircle size={16} /> {t.whatsapp}
                 </a>
               </div>
             </div>

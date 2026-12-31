@@ -10,47 +10,121 @@ import {
   CheckCircle2,
 } from 'lucide-react'
 import { createFAQQuestion } from '../../services/faqQuestionService'
+import { useLanguage } from '../../i18n/LanguageContext'
 
-const faqs = [
-  {
-    question: 'What signage services do you provide?',
-    answer:
-      'We offer flex and digital printing, acrylic letters and boards, LED signage, glow sign boards, ACP fabrication, vinyl printing, laser cutting, CNC cutting and more.',
+const translations = {
+  en: {
+    kicker: 'FREQUENTLY ASKED QUESTIONS',
+    headingLine1: 'Got Questions?',
+    headingLine2: "We've Got ",
+    headingHighlight: 'Answers.',
+    subheading:
+      'Find answers to common questions about our signage and branding services, process and project requirements.',
+    faqs: [
+      {
+        question: 'What signage services do you provide?',
+        answer:
+          'We offer flex and digital printing, acrylic letters and boards, LED signage, glow sign boards, ACP fabrication, vinyl printing, laser cutting, CNC cutting and more.',
+      },
+      {
+        question: 'Can I request custom signage for my business?',
+        answer:
+          'Absolutely. We create customised signage according to your brand identity, preferred design, size and business requirements.',
+      },
+      {
+        question: 'Do you provide both indoor and outdoor signage?',
+        answer:
+          'Yes. We provide signage solutions for indoor and outdoor spaces, with materials selected according to your location and project needs.',
+      },
+      {
+        question: 'How can I get a quotation?',
+        answer:
+          'You can contact our team with your project details, required dimensions and preferred signage type to discuss a quotation.',
+      },
+      {
+        question: 'Can I discuss my design before production?',
+        answer:
+          'Yes. Our team can discuss your ideas, design preferences and project requirements before production begins.',
+      },
+    ],
+    shortError: 'Please enter a little more detail (at least 5 characters).',
+    successMsg:
+      'Your question has been sent to our team. We will review it shortly.',
+    genericError: 'Unable to send your question. Please try again.',
+    imageAlt: 'Premium illuminated 123SIGNART signage installation',
+    askTitle: 'Ask Any Question',
+    askSubtitle: 'Have a project in mind? We’re here to help!',
+    inputSrLabel: 'Write your question',
+    inputPlaceholder: 'Write your question here...',
+    sending: 'SENDING...',
+    askButton: 'ASK OUR TEAM',
   },
-  {
-    question: 'Can I request custom signage for my business?',
-    answer:
-      'Absolutely. We create customised signage according to your brand identity, preferred design, size and business requirements.',
+  hi: {
+    kicker: 'अक्सर पूछे जाने वाले प्रश्न',
+    headingLine1: 'कोई सवाल है?',
+    headingLine2: 'हमारे पास हैं ',
+    headingHighlight: 'जवाब।',
+    subheading:
+      'हमारी साइनेज और ब्रांडिंग सेवाओं, प्रक्रिया और प्रोजेक्ट आवश्यकताओं के बारे में सामान्य सवालों के जवाब पाएं।',
+    faqs: [
+      {
+        question: 'आप कौन-कौन सी साइनेज सेवाएं देते हैं?',
+        answer:
+          'हम फ्लेक्स और डिजिटल प्रिंटिंग, एक्रिलिक लेटर्स और बोर्ड्स, LED साइनेज, ग्लो साइन बोर्ड्स, ACP फैब्रिकेशन, विनाइल प्रिंटिंग, लेजर कटिंग, CNC कटिंग और अन्य सेवाएं प्रदान करते हैं।',
+      },
+      {
+        question: 'क्या मैं अपने बिजनेस के लिए कस्टम साइनेज का अनुरोध कर सकता हूँ?',
+        answer:
+          'बिल्कुल। हम आपकी ब्रांड पहचान, पसंदीदा डिज़ाइन, आकार और बिजनेस आवश्यकताओं के अनुसार कस्टमाइज़्ड साइनेज बनाते हैं।',
+      },
+      {
+        question: 'क्या आप इनडोर और आउटडोर दोनों साइनेज प्रदान करते हैं?',
+        answer:
+          'हाँ। हम इनडोर और आउटडोर दोनों जगहों के लिए साइनेज समाधान प्रदान करते हैं, जिसमें मटीरियल आपकी लोकेशन और प्रोजेक्ट की जरूरतों के अनुसार चुने जाते हैं।',
+      },
+      {
+        question: 'मैं कोटेशन कैसे प्राप्त कर सकता हूँ?',
+        answer:
+          'आप अपने प्रोजेक्ट की जानकारी, आवश्यक माप और पसंदीदा साइनेज प्रकार के साथ हमारी टीम से संपर्क करके कोटेशन पर चर्चा कर सकते हैं।',
+      },
+      {
+        question: 'क्या मैं प्रोडक्शन से पहले अपने डिज़ाइन पर चर्चा कर सकता हूँ?',
+        answer:
+          'हाँ। प्रोडक्शन शुरू होने से पहले हमारी टीम आपके विचारों, डिज़ाइन पसंद और प्रोजेक्ट आवश्यकताओं पर चर्चा कर सकती है।',
+      },
+    ],
+    shortError: 'कृपया थोड़ा और विवरण दर्ज करें (कम से कम 5 अक्षर)।',
+    successMsg:
+      'आपका प्रश्न हमारी टीम को भेज दिया गया है। हम जल्द ही इसकी समीक्षा करेंगे।',
+    genericError: 'आपका प्रश्न भेजने में असमर्थ। कृपया पुनः प्रयास करें।',
+    imageAlt: 'प्रीमियम प्रकाशित 123SIGNART साइनेज इंस्टॉलेशन',
+    askTitle: 'कोई भी प्रश्न पूछें',
+    askSubtitle: 'क्या आपके मन में कोई प्रोजेक्ट है? हम मदद के लिए यहाँ हैं!',
+    inputSrLabel: 'अपना प्रश्न लिखें',
+    inputPlaceholder: 'अपना प्रश्न यहाँ लिखें...',
+    sending: 'भेज रहे हैं...',
+    askButton: 'हमारी टीम से पूछें',
   },
-  {
-    question: 'Do you provide both indoor and outdoor signage?',
-    answer:
-      'Yes. We provide signage solutions for indoor and outdoor spaces, with materials selected according to your location and project needs.',
-  },
-  {
-    question: 'How can I get a quotation?',
-    answer:
-      'You can contact our team with your project details, required dimensions and preferred signage type to discuss a quotation.',
-  },
-  {
-    question: 'Can I discuss my design before production?',
-    answer:
-      'Yes. Our team can discuss your ideas, design preferences and project requirements before production begins.',
-  },
-]
+} as const
 
 function FAQSection() {
   const [activeIndex, setActiveIndex] = useState<number | null>(0)
   const [question, setQuestion] = useState('')
   const [submitting, setSubmitting] = useState(false)
-  const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
+  const [feedback, setFeedback] = useState<{
+    type: 'success' | 'error'
+    text: string
+  } | null>(null)
+
+  const { language } = useLanguage()
+  const t = translations[language === 'hi' ? 'hi' : 'en']
 
   const handleQuestionSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const cleanQuestion = question.trim()
 
     if (cleanQuestion.length < 5) {
-      setFeedback({ type: 'error', text: 'Please enter a little more detail (at least 5 characters).' })
+      setFeedback({ type: 'error', text: t.shortError })
       return
     }
 
@@ -60,12 +134,12 @@ function FAQSection() {
     try {
       await createFAQQuestion(cleanQuestion)
       setQuestion('')
-      setFeedback({ type: 'success', text: 'Your question has been sent to our team. We will review it shortly.' })
+      setFeedback({ type: 'success', text: t.successMsg })
     } catch (error) {
       console.error('FAQ question submission failed:', error)
       setFeedback({
         type: 'error',
-        text: error instanceof Error ? error.message : 'Unable to send your question. Please try again.',
+        text: error instanceof Error ? error.message : t.genericError,
       })
     } finally {
       setSubmitting(false)
@@ -80,29 +154,31 @@ function FAQSection() {
           <div className="mb-5 flex items-center gap-3">
             <span className="h-[3px] w-12 bg-[#B88E39]" />
             <p className="text-xs font-bold tracking-[0.25em] text-[#B88E39]">
-              FREQUENTLY ASKED QUESTIONS
+              {t.kicker}
             </p>
           </div>
 
-          <h2 className="text-4xl font-black leading-[1.08] text-[#0D273E] md:text-5xl xl:text-[58px]">
-            Got Questions?
+          <h2 className="font-heading text-4xl font-black leading-[1.08] text-[#0D273E] md:text-5xl xl:text-[58px]">
+            {t.headingLine1}
             <br />
-            We’ve Got <span className="heading-script text-[#B88E39]">Answers.</span>
+            {t.headingLine2}
+            <span className="heading-script text-[#B88E39]">
+              {t.headingHighlight}
+            </span>
           </h2>
 
           <p className="mt-5 max-w-xl text-sm leading-7 text-gray-500 md:text-base">
-            Find answers to common questions about our signage and
-            branding services, process and project requirements.
+            {t.subheading}
           </p>
 
           {/* FAQ ACCORDION */}
           <div className="mt-9 space-y-3">
-            {faqs.map((faq, index) => {
+            {t.faqs.map((faq, index) => {
               const isOpen = activeIndex === index
 
               return (
                 <div
-                  key={faq.question}
+                  key={index}
                   className={`overflow-hidden rounded-2xl border transition-all duration-300 ${
                     isOpen
                       ? 'border-[#B88E39] bg-white shadow-[0_10px_30px_rgba(13,39,62,0.08)]'
@@ -154,7 +230,7 @@ function FAQSection() {
           <div className="relative z-0 overflow-hidden rounded-[28px] border border-[#B88E39]/40 shadow-[0_25px_60px_rgba(13,39,62,0.18)]">
             <img
               src="/images/faq-signage.png"
-              alt="Premium illuminated 123SIGNART signage installation"
+              alt={t.imageAlt}
               className="h-[340px] w-full object-cover sm:h-[410px] lg:h-[440px]"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071827]/20 to-transparent" />
@@ -167,21 +243,18 @@ function FAQSection() {
               </div>
 
               <div>
-                <h3 className="text-xl font-black text-[#0D273E] sm:text-2xl">
-                  Ask Any Question
+                <h3 className="font-heading text-xl font-black text-[#0D273E] sm:text-2xl">
+                  {t.askTitle}
                 </h3>
                 <p className="mt-1 text-xs leading-5 text-gray-500 sm:text-sm">
-                  Have a project in mind? We’re here to help!
+                  {t.askSubtitle}
                 </p>
               </div>
             </div>
 
             <form onSubmit={handleQuestionSubmit} className="mt-6">
-              <label
-                htmlFor="faq-question-input"
-                className="sr-only"
-              >
-                Write your question
+              <label htmlFor="faq-question-input" className="sr-only">
+                {t.inputSrLabel}
               </label>
               <div className="flex items-center gap-3 rounded-xl border border-gray-300 bg-[#FAFAF9] px-4 py-4 transition-all focus-within:border-[#B88E39] focus-within:ring-2 focus-within:ring-[#B88E39]/10">
                 <Pencil size={19} className="shrink-0 text-[#B88E39]" />
@@ -193,7 +266,7 @@ function FAQSection() {
                     setQuestion(event.target.value)
                     if (feedback) setFeedback(null)
                   }}
-                  placeholder="Write your question here..."
+                  placeholder={t.inputPlaceholder}
                   minLength={5}
                   maxLength={1000}
                   required
@@ -210,10 +283,14 @@ function FAQSection() {
                   role="status"
                   aria-live="polite"
                   className={`mt-3 flex items-start gap-2 text-xs leading-5 ${
-                    feedback.type === 'success' ? 'text-emerald-700' : 'text-red-600'
+                    feedback.type === 'success'
+                      ? 'text-emerald-700'
+                      : 'text-red-600'
                   }`}
                 >
-                  {feedback.type === 'success' && <CheckCircle2 size={15} className="mt-0.5 shrink-0" />}
+                  {feedback.type === 'success' && (
+                    <CheckCircle2 size={15} className="mt-0.5 shrink-0" />
+                  )}
                   {feedback.text}
                 </p>
               )}
@@ -222,9 +299,9 @@ function FAQSection() {
                 <button
                   type="submit"
                   disabled={submitting || question.trim().length < 5}
-                  className="site-button site-button--primary group inline-flex min-w-[210px] items-center justify-center gap-4 rounded-full bg-gradient-to-r from-[#B88E39] to-[#D9AE45] px-8 py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(184,142,57,0.25)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(184,142,57,0.4)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+                  className="site-button site-button--primary group inline-flex min-w-[210px] items-center justify-center gap-4 rounded-full bg-gradient-to-r from-[#B88E39] to-[#D9AE45] px-8 py-3.5 text-sm font-bold !text-white shadow-[0_8px_20px_rgba(184,142,57,0.25)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(184,142,57,0.4)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                 >
-                  {submitting ? 'SENDING...' : 'ASK OUR TEAM'}
+                  {submitting ? t.sending : t.askButton}
                   {submitting ? (
                     <LoaderCircle size={18} className="animate-spin" />
                   ) : (

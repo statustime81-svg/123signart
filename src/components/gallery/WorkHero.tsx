@@ -8,39 +8,95 @@ import {
   MapPin,
 } from 'lucide-react'
 import { Link } from 'react-router'
+import { useLanguage } from '../../i18n/LanguageContext'
 
-const workSlides = [
-  {
-    image: '/images/hero/h1.png',
-    alt: '123SIGNART installer fitting illuminated signage at a customer storefront',
-    lineOne: 'Ideas Take',
-    highlight: 'Shape Here.',
-    description:
-      'From the first design to precision printing, our Bhagalpur team brings business branding ideas to life.',
-    position: 'center 42%',
-  },
-  {
-    image: '/images/hero/h2.png',
-    alt: 'Completed storefront sign installation with a technician and ladder at the site',
-    lineOne: 'Made With',
-    highlight: 'Precision.',
-    description:
-      'Every letter, finish and light is carefully crafted for signage that gives your brand a distinctive presence.',
-    position: 'center 52%',
-  },
-  {
-    image: '/images/hero/h3.png',
-    alt: 'Finished Punneri Stores storefront signage project',
-    lineOne: 'Crafted to',
-    highlight: 'Stand Apart.',
-    description:
-      'Advanced cutting, skilled fabrication and dependable installation for businesses across Bhagalpur, Bihar.',
-    position: 'center 50%',
-  },
+const slideMeta = [
+  { image: '/images/hero/h1.png', position: 'center 42%' },
+  { image: '/images/hero/h2.png', position: 'center 52%' },
+  { image: '/images/hero/h3.png', position: 'center 50%' },
 ]
+
+const translations = {
+  en: {
+    slides: [
+      {
+        alt: '123SIGNART installer fitting illuminated signage at a customer storefront',
+        lineOne: 'Ideas Take',
+        highlight: 'Shape Here.',
+        description:
+          'From the first design to precision printing, our Bhagalpur team brings business branding ideas to life.',
+      },
+      {
+        alt: 'Completed storefront sign installation with a technician and ladder at the site',
+        lineOne: 'Made With',
+        highlight: 'Precision.',
+        description:
+          'Every letter, finish and light is carefully crafted for signage that gives your brand a distinctive presence.',
+      },
+      {
+        alt: 'Finished Punneri Stores storefront signage project',
+        lineOne: 'Crafted to',
+        highlight: 'Stand Apart.',
+        description:
+          'Advanced cutting, skilled fabrication and dependable installation for businesses across Bhagalpur, Bihar.',
+      },
+    ],
+    kicker: 'OUR WORK · BHAGALPUR, BIHAR',
+    exploreProjects: 'Explore Projects',
+    getQuote: 'Get a Quote',
+    location: 'BHAGALPUR, BIHAR · SERVING NEARBY AREAS',
+    showBanner: 'Show work banner',
+    badge: '123SIGNART · LIVE WORK',
+    prevBanner: 'Previous work banner',
+    nextBanner: 'Next work banner',
+    premium: 'Premium',
+  },
+  hi: {
+    slides: [
+      {
+        alt: '123SIGNART इंस्टॉलर ग्राहक स्टोरफ्रंट पर प्रकाशित साइनेज फिट करता हुआ',
+        lineOne: 'विचार यहाँ',
+        highlight: 'आकार लेते हैं।',
+        description:
+          'पहले डिजाइन से लेकर सटीक प्रिंटिंग तक, हमारी भागलपुर टीम बिजनेस ब्रांडिंग विचारों को जीवन में उतारती है।',
+      },
+      {
+        alt: 'साइट पर तकनीशियन और सीढ़ी के साथ पूर्ण स्टोरफ्रंट साइन इंस्टॉलेशन',
+        lineOne: 'बनाया गया',
+        highlight: 'सटीकता के साथ।',
+        description:
+          'हर अक्षर, फिनिश और लाइट को सावधानी से तैयार किया जाता है ताकि आपके ब्रांड को एक अलग पहचान मिले।',
+      },
+      {
+        alt: 'पूर्ण Punneri Stores स्टोरफ्रंट साइनेज प्रोजेक्ट',
+        lineOne: 'तैयार किया गया',
+        highlight: 'सबसे अलग दिखने के लिए।',
+        description:
+          'भागलपुर, बिहार भर के बिजनेस के लिए एडवांस कटिंग, कुशल फैब्रिकेशन और भरोसेमंद इंस्टॉलेशन।',
+      },
+    ],
+    kicker: 'हमारा काम · भागलपुर, बिहार',
+    exploreProjects: 'प्रोजेक्ट्स देखें',
+    getQuote: 'कोटेशन लें',
+    location: 'भागलपुर, बिहार · आसपास के क्षेत्रों में सेवा',
+    showBanner: 'वर्क बैनर दिखाएं',
+    badge: '123SIGNART · लाइव वर्क',
+    prevBanner: 'पिछला वर्क बैनर',
+    nextBanner: 'अगला वर्क बैनर',
+    premium: 'प्रीमियम',
+  },
+} as const
 
 function WorkHero() {
   const [activeSlide, setActiveSlide] = useState(0)
+  const { language } = useLanguage()
+  const t = translations[language === 'hi' ? 'hi' : 'en']
+
+  const workSlides = slideMeta.map((meta, index) => ({
+    ...meta,
+    ...t.slides[index],
+  }))
+
   const slide = workSlides[activeSlide]
 
   useEffect(() => {
@@ -49,10 +105,12 @@ function WorkHero() {
     }, 6500)
 
     return () => window.clearInterval(timer)
-  }, [])
+  }, [workSlides.length])
 
   const previousSlide = () =>
-    setActiveSlide((current) => (current - 1 + workSlides.length) % workSlides.length)
+    setActiveSlide(
+      (current) => (current - 1 + workSlides.length) % workSlides.length
+    )
   const nextSlide = () =>
     setActiveSlide((current) => (current + 1) % workSlides.length)
 
@@ -70,15 +128,19 @@ function WorkHero() {
         <div className="order-2 lg:order-1">
           <AnimatePresence mode="wait">
             <motion.div
-              key={activeSlide}
+              key={`${activeSlide}-${language}`}
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -14, transition: { duration: 0.22, ease: 'easeIn' } }}
+              exit={{
+                opacity: 0,
+                y: -14,
+                transition: { duration: 0.22, ease: 'easeIn' },
+              }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             >
               <p className="mb-5 flex items-center gap-3 text-[10px] font-extrabold tracking-[0.3em] text-[#B88E39] sm:text-xs sm:tracking-[0.36em]">
                 <span className="h-px w-10 bg-[#B88E39]" />
-                OUR WORK · BHAGALPUR, BIHAR
+                {t.kicker}
               </p>
 
               <h1 className="font-heading text-left text-[clamp(2.5rem,6.2vw,4.8rem)] font-black leading-[1.02] tracking-[-0.03em] text-[#0A1628]">
@@ -97,7 +159,7 @@ function WorkHero() {
                   href="#portfolio"
                   className="site-button site-button--primary group inline-flex min-w-[175px] items-center justify-center gap-2 sm:min-w-[205px]"
                 >
-                  Explore Projects
+                  {t.exploreProjects}
                   <ArrowDown
                     size={17}
                     className="transition-transform duration-300 group-hover:translate-y-1"
@@ -107,7 +169,7 @@ function WorkHero() {
                   to="/contact"
                   className="site-button site-button--light-outline group inline-flex min-w-[175px] items-center justify-center gap-2 sm:min-w-[205px]"
                 >
-                  Get a Quote
+                  {t.getQuote}
                   <ArrowUpRight
                     size={17}
                     className="text-[#B88E39] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
@@ -117,7 +179,7 @@ function WorkHero() {
 
               <p className="mt-6 flex items-center gap-2 text-[10px] font-bold tracking-[0.16em] text-[#5B6675] sm:text-xs">
                 <MapPin size={14} className="text-[#B88E39]" />
-                BHAGALPUR, BIHAR · SERVING NEARBY AREAS
+                {t.location}
               </p>
             </motion.div>
           </AnimatePresence>
@@ -134,7 +196,7 @@ function WorkHero() {
                   key={item.image}
                   type="button"
                   onClick={() => setActiveSlide(index)}
-                  aria-label={`Show work banner ${index + 1}`}
+                  aria-label={`${t.showBanner} ${index + 1}`}
                   aria-current={activeSlide === index ? 'true' : undefined}
                   className={`h-[3px] rounded-full transition-all duration-500 ${
                     activeSlide === index
@@ -150,23 +212,21 @@ function WorkHero() {
         {/* ── RIGHT: 3D FLOATING IMAGE STAGE ───────────── */}
         <div className="order-1 lg:order-2">
           <div className="relative flex items-center justify-center [perspective:1800px]">
-            {/* Ambient gold glow behind 3D card */}
             <div className="pointer-events-none absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-[#B88E39]/30 via-transparent to-[#F5C542]/25 blur-3xl" />
 
-            {/* 3D tilted card wrapper */}
             <motion.div
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
               className="group relative w-full max-w-[620px] [transform-style:preserve-3d]"
             >
-              {/* 3D Extrusion / Depth Base Layer */}
+              {/* 3D Extrusion */}
               <div
                 aria-hidden="true"
                 className="absolute inset-0 translate-x-3 translate-y-3 rounded-[1.75rem] bg-gradient-to-br from-[#B88E39]/80 via-[#D4AF37]/60 to-[#0D273E]/80 opacity-70 blur-[1px] transition-transform duration-700 group-hover:translate-x-4 group-hover:translate-y-4 sm:translate-x-4 sm:translate-y-4"
                 style={{ transform: 'translateZ(-55px)' }}
               />
 
-              {/* Secondary thin wireframe 3D plane */}
+              {/* Wireframe plane */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-3 rounded-[2rem] border border-[#B88E39]/35 transition-transform duration-700 group-hover:-inset-4"
@@ -174,9 +234,7 @@ function WorkHero() {
               />
 
               {/* Main 3D Image Card */}
-              <div
-                className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.65rem] border border-white/60 bg-[#071321] shadow-[0_35px_70px_-18px_rgba(10,22,40,0.55),0_15px_30px_-10px_rgba(184,142,57,0.28)] transition-all duration-700 ease-out [transform:rotateY(-9deg)_rotateX(4deg)] [transform-style:preserve-3d] group-hover:[transform:rotateY(-3deg)_rotateX(1.5deg)_translateZ(18px)] sm:aspect-[16/11] lg:h-[470px] lg:aspect-auto"
-              >
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.65rem] border border-white/60 bg-[#071321] shadow-[0_35px_70px_-18px_rgba(10,22,40,0.55),0_15px_30px_-10px_rgba(184,142,57,0.28)] transition-all duration-700 ease-out [transform:rotateY(-9deg)_rotateX(4deg)] [transform-style:preserve-3d] group-hover:[transform:rotateY(-3deg)_rotateX(1.5deg)_translateZ(18px)] sm:aspect-[16/11] lg:h-[470px] lg:aspect-auto">
                 <AnimatePresence initial={false}>
                   <motion.img
                     key={slide.image}
@@ -192,18 +250,15 @@ function WorkHero() {
                   />
                 </AnimatePresence>
 
-                {/* Subtle gloss + bottom gradient */}
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071321]/65 via-transparent to-white/10" />
 
-                {/* Floating 3D badge (top-left, pops out in Z) */}
                 <div
                   className="absolute left-4 top-4 z-10 rounded-full border border-white/30 bg-[#0A1628]/70 px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#F5C542] shadow-lg backdrop-blur-md"
                   style={{ transform: 'translateZ(45px)' }}
                 >
-                  123SIGNART · LIVE WORK
+                  {t.badge}
                 </div>
 
-                {/* Prev / Next arrows inside card (3D lifted) */}
                 <div
                   className="absolute bottom-4 right-4 z-10 flex items-center gap-2"
                   style={{ transform: 'translateZ(45px)' }}
@@ -211,7 +266,7 @@ function WorkHero() {
                   <button
                     type="button"
                     onClick={previousSlide}
-                    aria-label="Previous work banner"
+                    aria-label={t.prevBanner}
                     className="flex h-10 w-10 items-center justify-center rounded-full border border-white/45 bg-[#0A1628]/75 text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-[#F5C542] hover:bg-[#F5C542] hover:text-[#0A1628]"
                   >
                     <ArrowLeft size={18} />
@@ -219,7 +274,7 @@ function WorkHero() {
                   <button
                     type="button"
                     onClick={nextSlide}
-                    aria-label="Next work banner"
+                    aria-label={t.nextBanner}
                     className="flex h-10 w-10 items-center justify-center rounded-full border border-white/45 bg-[#0A1628]/75 text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-[#F5C542] hover:bg-[#F5C542] hover:text-[#0A1628]"
                   >
                     <ArrowRight size={18} />
@@ -227,14 +282,14 @@ function WorkHero() {
                 </div>
               </div>
 
-              {/* Floating 3D accent block (bottom-left corner) */}
+              {/* Floating 3D accent block */}
               <div
                 aria-hidden="true"
                 className="absolute -bottom-5 -left-5 hidden h-20 w-20 rounded-2xl border border-[#F5C542]/50 bg-gradient-to-br from-[#D4AF37] to-[#B88E39] shadow-[0_18px_35px_rgba(184,142,57,0.45)] sm:block"
                 style={{ transform: 'translateZ(65px) rotate(-8deg)' }}
               >
                 <span className="flex h-full w-full items-center justify-center text-[10px] font-black uppercase tracking-widest text-[#071827]">
-                  Premium
+                  {t.premium}
                 </span>
               </div>
             </motion.div>

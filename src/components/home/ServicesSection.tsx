@@ -7,76 +7,149 @@ import {
   ArrowUpRight,
 } from 'lucide-react'
 import { Link } from 'react-router'
+import { useLanguage } from '../../i18n/LanguageContext'
 
-const services = [
+const serviceMeta = [
   {
-    title: 'Flex & Digital Printing',
     slug: 'flex-digital-printing',
-    description: 'High-quality printing for promotions and business branding.',
     icon: Printer,
     image: '/images/home/service-flex-printing.webp',
     position: 'center 48%',
   },
   {
-    title: 'Acrylic Letters & Boards',
     slug: 'acrylic-letters-boards',
-    description: 'Premium acrylic signage with a polished brand finish.',
     icon: PanelsTopLeft,
     image: '/images/home/service-acrylic-signage.webp',
     position: 'center 52%',
   },
   {
-    title: '3D LED Letters',
     slug: '3d-led-letters',
-    description: 'Eye-catching illuminated letters for modern spaces.',
     icon: Lightbulb,
     image: '/images/home/service-led-signage.webp',
     position: 'center 50%',
   },
   {
-    title: 'ACP Fabrication & Elevation',
     slug: 'acp-fabrication-elevation',
-    description: 'Contemporary ACP elevation, cladding and exterior branding.',
     icon: Layers3,
     image: '/images/home/service-storefront-acp.webp',
     position: 'center 46%',
   },
   {
-    title: 'Glow Sign Boards',
     slug: 'glow-sign-boards',
-    description: 'Illuminated display boards for clear business visibility.',
     icon: Lightbulb,
     image: '/images/img/img29.jpeg',
     position: 'center 50%',
   },
   {
-    title: 'Laser Cutting',
     slug: 'laser-cutting',
-    description: 'Precision laser cutting for custom shapes and detailed designs.',
     icon: Scissors,
     image: '/images/services/laser-cnc.png',
     position: 'center 50%',
   },
 ]
 
+const translations = {
+  en: {
+    kicker: 'WHAT WE DO',
+    headingLine: 'OUR CREATIVE',
+    headingHighlight: 'SOLUTIONS.',
+    subheading:
+      'From precision fabrication to illuminated brand experiences, we create signage that makes businesses impossible to ignore.',
+    solutionLabel: 'SIGNAGE SOLUTION',
+    exploreAll: 'EXPLORE ALL SERVICES',
+    exploreAria: 'Explore',
+    services: [
+      {
+        title: 'Flex & Digital Printing',
+        description: 'High-quality printing for promotions and business branding.',
+      },
+      {
+        title: 'Acrylic Letters & Boards',
+        description: 'Premium acrylic signage with a polished brand finish.',
+      },
+      {
+        title: '3D LED Letters',
+        description: 'Eye-catching illuminated letters for modern spaces.',
+      },
+      {
+        title: 'ACP Fabrication & Elevation',
+        description: 'Contemporary ACP elevation, cladding and exterior branding.',
+      },
+      {
+        title: 'Glow Sign Boards',
+        description: 'Illuminated display boards for clear business visibility.',
+      },
+      {
+        title: 'Laser Cutting',
+        description: 'Precision laser cutting for custom shapes and detailed designs.',
+      },
+    ],
+  },
+  hi: {
+    kicker: 'हम क्या करते हैं',
+    headingLine: 'हमारे क्रिएटिव',
+    headingHighlight: 'समाधान।',
+    subheading:
+      'सटीक फैब्रिकेशन से लेकर प्रकाशित ब्रांड अनुभवों तक, हम ऐसे साइनेज बनाते हैं जिन्हें बिजनेस अनदेखा नहीं कर सकते।',
+    solutionLabel: 'साइनेज समाधान',
+    exploreAll: 'सभी सेवाएं देखें',
+    exploreAria: 'देखें',
+    services: [
+      {
+        title: 'फ्लेक्स और डिजिटल प्रिंटिंग',
+        description: 'प्रमोशन और बिजनेस ब्रांडिंग के लिए हाई-क्वालिटी प्रिंटिंग।',
+      },
+      {
+        title: 'एक्रिलिक लेटर्स और बोर्ड्स',
+        description: 'पॉलिश ब्रांड फिनिश वाला प्रीमियम एक्रिलिक साइनेज।',
+      },
+      {
+        title: '3D LED लेटर्स',
+        description: 'आधुनिक स्पेस के लिए आकर्षक प्रकाशित लेटर्स।',
+      },
+      {
+        title: 'ACP फैब्रिकेशन और एलिवेशन',
+        description: 'समकालीन ACP एलिवेशन, क्लैडिंग और एक्सटीरियर ब्रांडिंग।',
+      },
+      {
+        title: 'ग्लो साइन बोर्ड्स',
+        description: 'स्पष्ट बिजनेस दृश्यता के लिए प्रकाशित डिस्प्ले बोर्ड।',
+      },
+      {
+        title: 'लेजर कटिंग',
+        description: 'कस्टम शेप्स और डिटेल्ड डिजाइन के लिए सटीक लेजर कटिंग।',
+      },
+    ],
+  },
+} as const
+
 function ServicesSection() {
+  const { language } = useLanguage()
+  const t = translations[language === 'hi' ? 'hi' : 'en']
+
+  const services = serviceMeta.map((meta, index) => ({
+    ...meta,
+    ...t.services[index],
+  }))
+
   return (
     <section className="relative overflow-hidden bg-white px-5 py-16 sm:px-8 md:py-24 lg:px-12">
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 flex flex-col justify-between gap-5 md:mb-12 md:flex-row md:items-end">
           <div>
             <p className="mb-3 text-[10px] font-bold tracking-[0.35em] text-[#B88E39] sm:text-xs">
-              WHAT WE DO
+              {t.kicker}
             </p>
-            <h2 className="text-4xl font-normal leading-[1.02] tracking-tight text-[#0D273E] sm:text-5xl md:text-6xl">
-              OUR CREATIVE
+            <h2 className="font-heading text-4xl font-black leading-[1.02] tracking-tight text-[#0D273E] sm:text-5xl md:text-6xl">
+              {t.headingLine}
               <br />
-              <span className="heading-script text-[#B88E39]">SOLUTIONS.</span>
+              <span className="heading-script text-[#B88E39]">
+                {t.headingHighlight}
+              </span>
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-7 text-slate-500 md:pb-1">
-            From precision fabrication to illuminated brand experiences,
-            we create signage that makes businesses impossible to ignore.
+            {t.subheading}
           </p>
         </div>
 
@@ -87,7 +160,7 @@ function ServicesSection() {
               <Link
                 key={service.slug}
                 to={`/services/${service.slug}`}
-                aria-label={`Explore ${service.title}`}
+                aria-label={`${t.exploreAria} ${service.title}`}
                 className="group relative isolate block h-[230px] overflow-hidden rounded-[20px] border border-[#0D273E]/10 bg-[#0D273E] shadow-[0_8px_24px_rgba(13,39,62,.08)] transition-all duration-500 hover:-translate-y-1.5 hover:border-[#B88E39]/60 hover:shadow-[0_18px_38px_rgba(13,39,62,.18)] sm:h-[245px] lg:h-[258px]"
               >
                 <img
@@ -107,7 +180,7 @@ function ServicesSection() {
                   <div className="flex items-end justify-between gap-3">
                     <div className="min-w-0">
                       <p className="mb-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#F5C542]/90">
-                        0{index + 1} / SIGNAGE SOLUTION
+                        0{index + 1} / {t.solutionLabel}
                       </p>
                       <h3 className="max-w-[250px] text-lg font-bold leading-tight text-white sm:text-xl">
                         {service.title}
@@ -129,10 +202,13 @@ function ServicesSection() {
         <div className="mt-10 text-center md:mt-12">
           <Link
             to="/services"
-            className="site-button site-button--secondary group inline-flex items-center gap-3 rounded-full bg-[#0D273E] px-7 py-3.5 text-[10px] font-bold tracking-[0.15em] text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#B88E39] hover:text-[#0D273E] hover:shadow-xl sm:px-9 sm:py-4 sm:text-xs"
+            className="site-button site-button--secondary group inline-flex items-center gap-3 rounded-full bg-[#0D273E] px-7 py-3.5 text-[10px] font-bold tracking-[0.15em] !text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#B88E39] hover:text-[#0D273E] hover:shadow-xl sm:px-9 sm:py-4 sm:text-xs"
           >
-            EXPLORE ALL SERVICES
-            <ArrowUpRight size={17} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+            {t.exploreAll}
+            <ArrowUpRight
+              size={17}
+              className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+            />
           </Link>
         </div>
       </div>

@@ -1,41 +1,117 @@
 import { Award, Lightbulb, Target, BadgeCheck, ArrowUpRight } from 'lucide-react'
+import { useLanguage } from '../../i18n/LanguageContext'
 
-const benefits = [
+const benefitMeta = [
   {
     icon: Lightbulb,
-    title: 'Creative Approach',
-    description: 'Fresh ideas and thoughtful designs to make your brand memorable.',
     image: '/images/home/why-creative.webp',
-    alt: 'Colourful custom digital print produced for a signage project',
     position: 'center 48%',
   },
   {
     icon: BadgeCheck,
-    title: 'Quality Focus',
-    description: 'Attention to detail at every stage of your signage project.',
     image: '/images/home/why-quality.webp',
-    alt: 'Craft interior signage with detailed acrylic lettering',
     position: 'center 50%',
   },
   {
     icon: Target,
-    title: 'Custom Solutions',
-    description: 'Solutions designed around your business identity and requirements.',
     image: '/images/home/why-custom.webp',
-    alt: 'Custom illuminated Shake Bar storefront sign',
     position: 'center 42%',
   },
   {
     icon: Award,
-    title: 'Professional Work',
-    description: 'Careful on-site signage installation by an experienced team.',
     image: '/images/home/why-professional.webp',
-    alt: 'Technician installing illuminated exterior signage',
     position: 'center 42%',
   },
 ]
 
+const translations = {
+  en: {
+    kicker: 'WHY 123SIGNART',
+    headingLine1: 'MORE THAN',
+    headingLine2: 'JUST A',
+    headingHighlight: 'SIGNBOARD.',
+    description:
+      'Your signage is often the first thing people notice about your business. We focus on creating visual solutions that communicate your brand with clarity, confidence and craftsmanship.',
+    highlightTitle: 'Designed Around Your Brand',
+    highlightSub: 'Every detail has a purpose.',
+    mainImageAlt: '123SIGNART professional signage installation and branding work',
+    cardFooter: '123SIGNART QUALITY',
+    benefits: [
+      {
+        title: 'Creative Approach',
+        description:
+          'Fresh ideas and thoughtful designs to make your brand memorable.',
+        alt: 'Colourful custom digital print produced for a signage project',
+      },
+      {
+        title: 'Quality Focus',
+        description:
+          'Attention to detail at every stage of your signage project.',
+        alt: 'Craft interior signage with detailed acrylic lettering',
+      },
+      {
+        title: 'Custom Solutions',
+        description:
+          'Solutions designed around your business identity and requirements.',
+        alt: 'Custom illuminated Shake Bar storefront sign',
+      },
+      {
+        title: 'Professional Work',
+        description:
+          'Careful on-site signage installation by an experienced team.',
+        alt: 'Technician installing illuminated exterior signage',
+      },
+    ],
+  },
+  hi: {
+    kicker: 'क्यों 123SIGNART',
+    headingLine1: 'सिर्फ एक',
+    headingLine2: 'साइनबोर्ड से',
+    headingHighlight: 'बढ़कर।',
+    description:
+      'आपका साइनेज अक्सर वह पहली चीज़ होती है जो लोग आपके बिजनेस में नोटिस करते हैं। हम ऐसे विज़ुअल समाधान बनाने पर ध्यान देते हैं जो आपके ब्रांड को स्पष्टता, आत्मविश्वास और कारीगरी के साथ पेश करें।',
+    highlightTitle: 'आपके ब्रांड के अनुसार डिजाइन',
+    highlightSub: 'हर डिटेल का एक उद्देश्य है।',
+    mainImageAlt: '123SIGNART प्रोफेशनल साइनेज इंस्टॉलेशन और ब्रांडिंग कार्य',
+    cardFooter: '123SIGNART क्वालिटी',
+    benefits: [
+      {
+        title: 'क्रिएटिव अप्रोच',
+        description:
+          'ताज़ा विचार और सोच-समझकर किए गए डिज़ाइन जो आपके ब्रांड को यादगार बनाएं।',
+        alt: 'साइनेज प्रोजेक्ट के लिए तैयार रंगीन कस्टम डिजिटल प्रिंट',
+      },
+      {
+        title: 'क्वालिटी फोकस',
+        description:
+          'आपके साइनेज प्रोजेक्ट के हर चरण में डिटेल पर ध्यान।',
+        alt: 'डिटेल्ड एक्रिलिक लेटरिंग वाला क्राफ्ट इंटीरियर साइनेज',
+      },
+      {
+        title: 'कस्टम समाधान',
+        description:
+          'आपकी ब्रांड पहचान और जरूरतों के अनुसार बने समाधान।',
+        alt: 'कस्टम प्रकाशित Shake Bar स्टोरफ्रंट साइन',
+      },
+      {
+        title: 'प्रोफेशनल काम',
+        description:
+          'अनुभवी टीम द्वारा सावधानीपूर्वक ऑन-साइट साइनेज इंस्टॉलेशन।',
+        alt: 'प्रकाशित एक्सटीरियर साइनेज इंस्टॉल करता तकनीशियन',
+      },
+    ],
+  },
+} as const
+
 function WhyChooseUs() {
+  const { language } = useLanguage()
+  const t = translations[language === 'hi' ? 'hi' : 'en']
+
+  const benefits = benefitMeta.map((meta, index) => ({
+    ...meta,
+    ...t.benefits[index],
+  }))
+
   return (
     <section className="overflow-hidden bg-white py-14 md:py-20">
       <div className="mx-auto max-w-7xl px-5 md:px-10">
@@ -44,7 +120,7 @@ function WhyChooseUs() {
             <div className="absolute bottom-10 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-[#B88E39]/10 blur-[90px]" />
             <img
               src="/images/why-123signart.png"
-              alt="123SIGNART professional signage installation and branding work"
+              alt={t.mainImageAlt}
               loading="lazy"
               decoding="async"
               className="relative z-10 h-full w-full max-w-[560px] object-contain object-center"
@@ -53,27 +129,31 @@ function WhyChooseUs() {
 
           <div className="why-content">
             <p className="mb-4 text-xs font-bold tracking-[0.3em] text-[#B88E39]">
-              WHY 123SIGNART
+              {t.kicker}
             </p>
-            <h2 className="text-4xl font-normal leading-[1.08] text-[#0D273E] md:text-5xl xl:text-6xl">
-              MORE THAN
+            <h2 className="font-heading text-4xl font-black leading-[1.08] text-[#0D273E] md:text-5xl xl:text-6xl">
+              {t.headingLine1}
               <br />
-              JUST A
+              {t.headingLine2}
               <br />
-              <span className="heading-script text-[#B88E39]">SIGNBOARD.</span>
+              <span className="heading-script text-[#B88E39]">
+                {t.headingHighlight}
+              </span>
             </h2>
             <p className="mt-5 max-w-xl text-sm leading-7 text-gray-500 md:text-base">
-              Your signage is often the first thing people notice about your business.
-              We focus on creating visual solutions that communicate your brand
-              with clarity, confidence and craftsmanship.
+              {t.description}
             </p>
             <div className="mt-7 flex items-center gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0D273E]">
                 <Award size={25} className="text-[#B88E39]" />
               </div>
               <div>
-                <p className="text-sm font-bold text-[#0D273E]">Designed Around Your Brand</p>
-                <p className="mt-1 text-xs text-gray-500">Every detail has a purpose.</p>
+                <p className="text-sm font-bold text-[#0D273E]">
+                  {t.highlightTitle}
+                </p>
+                <p className="mt-1 text-xs text-gray-500">
+                  {t.highlightSub}
+                </p>
               </div>
             </div>
           </div>
@@ -86,7 +166,7 @@ function WhyChooseUs() {
 
             return (
               <article
-                key={benefit.title}
+                key={benefit.image}
                 style={{ animationDelay: `${index * 100}ms` }}
                 className="why-card group relative isolate h-[220px] overflow-hidden rounded-[16px] border border-[#0D273E]/10 bg-[#0D273E] shadow-[0_8px_24px_rgba(13,39,62,.10)] transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-[#B88E39]/70 hover:shadow-[0_18px_36px_rgba(13,39,62,.20)] focus-within:border-[#B88E39]/70 sm:h-[230px] lg:h-[215px]"
               >
@@ -118,7 +198,7 @@ function WhyChooseUs() {
                     {benefit.description}
                   </p>
                   <div className="mt-3 flex items-center justify-between border-t border-white/30 pt-2.5 text-[8px] font-bold uppercase tracking-[0.16em] text-[#F4D27B]">
-                    <span>123SIGNART QUALITY</span>
+                    <span>{t.cardFooter}</span>
                     <ArrowUpRight
                       size={14}
                       className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

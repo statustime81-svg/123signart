@@ -8,45 +8,106 @@ import {
   MapPin,
 } from 'lucide-react'
 import { Link } from 'react-router'
+import { useLanguage } from '../../i18n/LanguageContext'
 
-const slides = [
+const slideMeta = [
   {
-    image: '/images/baner1.png',
-    alt: '123SIGNART crafts a large illuminated 3D letter sign in its workshop',
-    lineOne: 'Make Your',
-    highlight: 'Brand Unmissable.',
-    description:
-      'From bold 3D letters to premium architectural signage, we turn your business identity into something unforgettable.',
+    image: '/images/img/img9.jpeg',
     position: 'center 48%',
   },
   {
-    image: '/images/baner2.png',
-    alt: '123SIGNART crafts a custom illuminated sign board in the workshop',
-    lineOne: 'Sign Boards',
-    highlight: 'That Stand Out.',
-    description:
-      'Premium glow sign boards, ACP elevations and custom storefront branding crafted to elevate your business presence.',
+    image: '/images/img/img32.jpeg',
     position: 'center 52%',
   },
   {
-    image: '/images/baner3.png',
-    alt: '123SIGNART team installing premium illuminated storefront signage',
-    lineOne: 'Built With',
-    highlight: 'Perfect Detail.',
-    description:
-      'Professional signage installation, quality materials and advanced fabrication for brands that mean business.',
+    image: '/images/img/img54.jpeg',
     position: 'center 48%',
   },
 ]
 
+const translations = {
+  en: {
+    slides: [
+      {
+        alt: '123SIGNART crafts a large illuminated 3D letter sign in its workshop',
+        lineOne: 'Make Your',
+        highlight: 'Brand Unmissable.',
+        description:
+          'From bold 3D letters to premium architectural signage, we turn your business identity into something unforgettable.',
+      },
+      {
+        alt: '123SIGNART crafts a custom illuminated sign board in the workshop',
+        lineOne: 'Sign Boards',
+        highlight: 'That Stand Out.',
+        description:
+          'Premium glow sign boards, ACP elevations and custom storefront branding crafted to elevate your business presence.',
+      },
+      {
+        alt: '123SIGNART team installing premium illuminated storefront signage',
+        lineOne: 'Built With',
+        highlight: 'Perfect Detail.',
+        description:
+          'Professional signage installation, quality materials and advanced fabrication for brands that mean business.',
+      },
+    ],
+    exploreServices: 'Explore Services',
+    exploreWork: 'Explore Our Work',
+    location: 'BHAGALPUR, BIHAR · SERVING NEARBY AREAS',
+    scroll: 'SCROLL',
+    showBanner: 'Show banner',
+    prevBanner: 'Previous banner',
+    nextBanner: 'Next banner',
+  },
+  hi: {
+    slides: [
+      {
+        alt: '123SIGNART अपने वर्कशॉप में बड़े प्रकाशित 3D लेटर साइन बनाता है',
+        lineOne: 'अपने ब्रांड को बनाएं',
+        highlight: 'अविस्मरणीय।',
+        description:
+          'बोल्ड 3D लेटर्स से लेकर प्रीमियम आर्किटेक्चरल साइनेज तक, हम आपकी बिजनेस पहचान को कुछ यादगार बनाते हैं।',
+      },
+      {
+        alt: '123SIGNART वर्कशॉप में कस्टम प्रकाशित साइन बोर्ड बनाता है',
+        lineOne: 'साइन बोर्ड जो',
+        highlight: 'अलग दिखें।',
+        description:
+          'प्रीमियम ग्लो साइन बोर्ड, ACP एलिवेशन और कस्टम स्टोरफ्रंट ब्रांडिंग आपकी बिजनेस उपस्थिति को बढ़ाने के लिए।',
+      },
+      {
+        alt: '123SIGNART टीम प्रीमियम प्रकाशित स्टोरफ्रंट साइनेज इंस्टॉल करती हुई',
+        lineOne: 'बनाया गया',
+        highlight: 'बेहतरीन डिटेल के साथ।',
+        description:
+          'प्रोफेशनल साइनेज इंस्टॉलेशन, बेहतरीन मटीरियल और एडवांस फैब्रिकेशन उन ब्रांड्स के लिए जो आगे बढ़ना चाहते हैं।',
+      },
+    ],
+    exploreServices: 'सेवाएं देखें',
+    exploreWork: 'हमारा काम देखें',
+    location: 'भागलपुर, बिहार · आसपास के क्षेत्रों में सेवा',
+    scroll: 'स्क्रॉल',
+    showBanner: 'बैनर दिखाएं',
+    prevBanner: 'पिछला बैनर',
+    nextBanner: 'अगला बैनर',
+  },
+} as const
+
 export default function Hero() {
   const [activeSlide, setActiveSlide] = useState(0)
   const [imagesLoaded, setImagesLoaded] = useState(false)
+  const { language } = useLanguage()
+
+  const t = translations[language === 'hi' ? 'hi' : 'en']
+
+  const slides = slideMeta.map((meta, index) => ({
+    ...meta,
+    ...t.slides[index],
+  }))
 
   useEffect(() => {
     let cancelled = false
 
-    const preloadImages = slides.map(
+    const preloadImages = slideMeta.map(
       (slide) =>
         new Promise<void>((resolve) => {
           const image = new Image()
@@ -74,7 +135,7 @@ export default function Hero() {
       setActiveSlide((current) => (current + 1) % slides.length)
     }, 6500)
     return () => window.clearInterval(timer)
-  }, [imagesLoaded])
+  }, [imagesLoaded, slides.length])
 
   const nextSlide = () =>
     setActiveSlide((current) => (current + 1) % slides.length)
@@ -98,7 +159,7 @@ export default function Hero() {
         <div className="order-2 lg:order-1">
           <AnimatePresence mode="wait">
             <motion.div
-              key={activeSlide}
+              key={`${activeSlide}-${language}`}
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -14, transition: { duration: 0.22, ease: 'easeIn' } }}
@@ -120,7 +181,7 @@ export default function Hero() {
                   to="/services"
                   className="site-button site-button--primary group min-w-[170px] sm:min-w-[200px]"
                 >
-                  Explore Services
+                  {t.exploreServices}
                   <ArrowUpRight
                     size={18}
                     className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
@@ -131,14 +192,14 @@ export default function Hero() {
                   to="/portfolio"
                   className="site-button site-button--light-outline min-w-[170px] sm:min-w-[200px]"
                 >
-                  Explore Our Work
+                  {t.exploreWork}
                   <ArrowRight size={17} className="text-[#B88E39]" />
                 </Link>
               </div>
 
               <p className="mt-5 flex items-center gap-2 text-[10px] font-bold tracking-[0.16em] text-[#5B6675] sm:text-xs">
                 <MapPin size={14} className="text-[#B88E39]" />
-                BHAGALPUR, BIHAR · SERVING NEARBY AREAS
+                {t.location}
               </p>
             </motion.div>
           </AnimatePresence>
@@ -155,7 +216,7 @@ export default function Hero() {
                   key={item.image}
                   type="button"
                   onClick={() => setActiveSlide(index)}
-                  aria-label={`Show banner ${index + 1}`}
+                  aria-label={`${t.showBanner} ${index + 1}`}
                   aria-current={activeSlide === index ? 'true' : undefined}
                   className={`h-[3px] rounded-full transition-all duration-500 ${
                     activeSlide === index
@@ -203,7 +264,7 @@ export default function Hero() {
                 <button
                   type="button"
                   onClick={previousSlide}
-                  aria-label="Previous banner"
+                  aria-label={t.prevBanner}
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-[#0A1628]/70 text-white backdrop-blur-md transition-all duration-300 hover:border-[#F5C542] hover:bg-[#F5C542] hover:text-[#0A1628] sm:h-10 sm:w-10"
                 >
                   <ArrowLeft size={17} />
@@ -211,7 +272,7 @@ export default function Hero() {
                 <button
                   type="button"
                   onClick={nextSlide}
-                  aria-label="Next banner"
+                  aria-label={t.nextBanner}
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-[#0A1628]/70 text-white backdrop-blur-md transition-all duration-300 hover:border-[#F5C542] hover:bg-[#F5C542] hover:text-[#0A1628] sm:h-10 sm:w-10"
                 >
                   <ArrowRight size={17} />
@@ -228,7 +289,7 @@ export default function Hero() {
         className="absolute bottom-6 left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-1 text-[#0A1628]/60 transition hover:text-[#B88E39] lg:flex"
       >
         <ArrowDown size={16} />
-        <span className="text-[8px] font-bold tracking-[2px]">SCROLL</span>
+        <span className="text-[8px] font-bold tracking-[2px]">{t.scroll}</span>
       </a>
     </section>
   )

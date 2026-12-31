@@ -1,8 +1,15 @@
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+} from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { workVideoCardVariants } from './workVideoCardVariants'
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react'
 import type { WorkVideo } from '../../data/workVideos'
+import { useLanguage } from '../../i18n/LanguageContext'
 
 interface WorkVideoCardProps {
   video: WorkVideo
@@ -11,10 +18,30 @@ interface WorkVideoCardProps {
 
 const CONTROL_HIDE_DELAY = 1200
 
+const translations = {
+  en: {
+    videoAria: 'Signage project video',
+    playAria: 'Play video',
+    pauseAria: 'Pause video',
+    muteAria: 'Mute video',
+    unmuteAria: 'Unmute video',
+  },
+  hi: {
+    videoAria: 'साइनेज प्रोजेक्ट वीडियो',
+    playAria: 'वीडियो चलाएं',
+    pauseAria: 'वीडियो रोकें',
+    muteAria: 'वीडियो म्यूट करें',
+    unmuteAria: 'वीडियो अनम्यूट करें',
+  },
+} as const
+
 export default function WorkVideoCard({
   video,
   compact = false,
 }: WorkVideoCardProps) {
+  const { language } = useLanguage()
+  const t = translations[language === 'hi' ? 'hi' : 'en']
+
   const cardRef = useRef<HTMLElement | null>(null)
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const hideTimerRef = useRef<number | null>(null)
@@ -69,8 +96,6 @@ export default function WorkVideoCard({
     const element = videoRef.current
     if (!card || !element) return
 
-    // Load and play only cards close to the viewport. This prevents all 18
-    // video files from downloading at the same time.
     if (!('IntersectionObserver' in window)) {
       const fallbackTimer = setTimeout(() => {
         void loadAndPlay()
@@ -94,7 +119,7 @@ export default function WorkVideoCard({
           }
         })
       },
-      { rootMargin: '120px 0px', threshold: 0.16 },
+      { rootMargin: '120px 0px', threshold: 0.16 }
     )
 
     observer.observe(card)
@@ -152,7 +177,9 @@ export default function WorkVideoCard({
     <motion.article
       ref={cardRef}
       variants={workVideoCardVariants}
-      className={`group relative w-full ${compact ? 'max-w-[220px] sm:max-w-[225px]' : 'max-w-[230px]'}`}
+      className={`group relative w-full ${
+        compact ? 'max-w-[220px] sm:max-w-[225px]' : 'max-w-[230px]'
+      }`}
     >
       <div className="pointer-events-none absolute -inset-2 rounded-[1.6rem] bg-[radial-gradient(ellipse_at_center,rgba(184,142,57,0.18),transparent_72%)] opacity-35 blur-xl transition-opacity duration-500 group-hover:opacity-100" />
 
@@ -166,7 +193,11 @@ export default function WorkVideoCard({
         onTouchStart={revealControls}
         className="relative overflow-hidden rounded-[1.25rem] border border-[#C5A04B]/35 bg-[#0A1628] p-1.5 shadow-[0_14px_38px_rgba(10,22,40,0.14)] transition-all duration-500 group-hover:-translate-y-1.5 group-hover:border-[#C5A04B]/80 group-hover:shadow-[0_22px_48px_rgba(10,22,40,0.22)]"
       >
-        <div className={`relative overflow-hidden rounded-[0.95rem] bg-[#071321] ${compact ? 'aspect-[3/5]' : 'aspect-[9/14]'}`}>
+        <div
+          className={`relative overflow-hidden rounded-[0.95rem] bg-[#071321] ${
+            compact ? 'aspect-[3/5]' : 'aspect-[9/14]'
+          }`}
+        >
           <video
             ref={videoRef}
             muted={isMuted}
@@ -180,7 +211,7 @@ export default function WorkVideoCard({
               setControlsVisible(true)
             }}
             onClick={() => void togglePlayback()}
-            aria-label="Signage project video"
+            aria-label={t.videoAria}
             className="absolute inset-0 h-full w-full cursor-pointer object-cover transition-transform duration-700 group-hover:scale-[1.025]"
           />
 
@@ -209,7 +240,7 @@ export default function WorkVideoCard({
                     event.stopPropagation()
                     void togglePlayback()
                   }}
-                  aria-label={isPlaying ? 'Pause video' : 'Play video'}
+                  aria-label={isPlaying ? t.pauseAria : t.playAria}
                   className="absolute left-1/2 top-1/2 z-10 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/65 bg-[#071321]/55 text-white shadow-xl backdrop-blur-md transition-colors duration-200 hover:border-[#F5C542] hover:bg-[#F5C542] hover:text-[#0A1628] sm:h-14 sm:w-14"
                 >
                   {isPlaying ? (
@@ -226,7 +257,7 @@ export default function WorkVideoCard({
                   exit={{ opacity: 0, scale: 0.85 }}
                   transition={{ duration: 0.18 }}
                   onClick={toggleMute}
-                  aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                  aria-label={isMuted ? t.unmuteAria : t.muteAria}
                   aria-pressed={!isMuted}
                   className="absolute right-2.5 top-2.5 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/55 bg-[#071321]/60 text-white shadow-lg backdrop-blur-md transition-colors duration-200 hover:border-[#F5C542] hover:bg-[#F5C542] hover:text-[#0A1628]"
                 >

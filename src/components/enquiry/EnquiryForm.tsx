@@ -11,6 +11,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react'
 import { createEnquiry } from '../../services/enquiryService'
+import { useLanguage } from '../../i18n/LanguageContext'
 
 const initialForm = {
   name: '',
@@ -20,7 +21,108 @@ const initialForm = {
   message: '',
 }
 
+const serviceOptions = [
+  'Flex & Digital Printing',
+  'Banner Printing',
+  'Acrylic Letters & Boards',
+  '3D LED Letters',
+  'Glow Sign Boards',
+  'ACP Fabrication & Elevation',
+  'Neon Signs',
+  'Metal & Steel Letters',
+  'Vinyl Printing',
+  'Visiting Cards',
+  'Name Plates',
+  'Laser Cutting',
+  'CNC Cutting',
+  'Radium Cutting',
+  '2D & 3D Digital Boards',
+  'Other',
+]
+
+const hiServiceMap: Record<string, string> = {
+  'Flex & Digital Printing': 'फ्लेक्स और डिजिटल प्रिंटिंग',
+  'Banner Printing': 'बैनर प्रिंटिंग',
+  'Acrylic Letters & Boards': 'एक्रिलिक लेटर्स और बोर्ड्स',
+  '3D LED Letters': '3D LED लेटर्स',
+  'Glow Sign Boards': 'ग्लो साइन बोर्ड्स',
+  'ACP Fabrication & Elevation': 'ACP फैब्रिकेशन और एलिवेशन',
+  'Neon Signs': 'नियॉन साइन्स',
+  'Metal & Steel Letters': 'मेटल और स्टील लेटर्स',
+  'Vinyl Printing': 'विनाइल प्रिंटिंग',
+  'Visiting Cards': 'विजिटिंग कार्ड्स',
+  'Name Plates': 'नेम प्लेट्स',
+  'Laser Cutting': 'लेजर कटिंग',
+  'CNC Cutting': 'CNC कटिंग',
+  'Radium Cutting': 'रेडियम कटिंग',
+  '2D & 3D Digital Boards': '2D और 3D डिजिटल बोर्ड्स',
+  Other: 'अन्य',
+}
+
+const translations = {
+  en: {
+    kicker: 'PROJECT ENQUIRY',
+    headingLine: 'Tell Us Your',
+    headingHighlight: 'Idea.',
+    subheading:
+      'Share a few details about your project. Our team will connect with you to understand your requirements.',
+    successTitle: 'Enquiry Submitted!',
+    successDesc:
+      'Your enquiry has been saved successfully. You can also share your project details directly with our team on WhatsApp.',
+    continueWhatsapp: 'CONTINUE ON WHATSAPP',
+    submitAnother: 'SUBMIT ANOTHER ENQUIRY',
+    nameLabel: 'FULL NAME *',
+    namePlaceholder: 'Enter your name',
+    phoneLabel: 'PHONE NUMBER *',
+    phonePlaceholder: 'Enter 10 digit number',
+    serviceLabel: 'SELECT SERVICE *',
+    servicePlaceholder: 'Choose a service',
+    sizeLabel: 'APPROXIMATE SIZE',
+    sizeOptional: '(OPTIONAL)',
+    sizePlaceholder: 'Example: 10 x 5 feet',
+    messageLabel: 'PROJECT DETAILS *',
+    messagePlaceholder: 'Tell us about your project and requirements...',
+    submitBtn: 'SEND ENQUIRY',
+    submittingBtn: 'SUBMITTING...',
+    secureNote:
+      'Your project details will be shared securely with our team.',
+    genericError: 'Something went wrong. Please try again.',
+  },
+  hi: {
+    kicker: 'प्रोजेक्ट पूछताछ',
+    headingLine: 'हमें बताएं अपना',
+    headingHighlight: 'आइडिया।',
+    subheading:
+      'अपने प्रोजेक्ट के बारे में कुछ जानकारी साझा करें। आपकी आवश्यकताओं को समझने के लिए हमारी टीम आपसे संपर्क करेगी।',
+    successTitle: 'पूछताछ सबमिट हो गई!',
+    successDesc:
+      'आपकी पूछताछ सफलतापूर्वक सेव हो गई है। आप अपने प्रोजेक्ट की जानकारी सीधे हमारी टीम को WhatsApp पर भी भेज सकते हैं।',
+    continueWhatsapp: 'व्हाट्सएप पर जारी रखें',
+    submitAnother: 'एक और पूछताछ सबमिट करें',
+    nameLabel: 'पूरा नाम *',
+    namePlaceholder: 'अपना नाम दर्ज करें',
+    phoneLabel: 'फोन नंबर *',
+    phonePlaceholder: '10 अंकों का नंबर दर्ज करें',
+    serviceLabel: 'सेवा चुनें *',
+    servicePlaceholder: 'एक सेवा चुनें',
+    sizeLabel: 'अनुमानित आकार',
+    sizeOptional: '(वैकल्पिक)',
+    sizePlaceholder: 'उदाहरण: 10 x 5 फीट',
+    messageLabel: 'प्रोजेक्ट विवरण *',
+    messagePlaceholder: 'अपने प्रोजेक्ट और आवश्यकताओं के बारे में बताएं...',
+    submitBtn: 'पूछताछ भेजें',
+    submittingBtn: 'भेज रहे हैं...',
+    secureNote:
+      'आपके प्रोजेक्ट की जानकारी हमारी टीम के साथ सुरक्षित रूप से साझा की जाएगी।',
+    genericError: 'कुछ गलत हो गया। कृपया पुनः प्रयास करें।',
+  },
+} as const
+
 function EnquiryForm() {
+  const { language } = useLanguage()
+  const t = translations[language === 'hi' ? 'hi' : 'en']
+  const isHi = language === 'hi'
+
   const [formData, setFormData] = useState(initialForm)
   const [loading, setLoading] = useState(false)
   const [submitted, setSubmitted] = useState(false)
@@ -67,11 +169,7 @@ Message: ${formData.message}
     } catch (err) {
       console.error('Enquiry submission error:', err)
 
-      setError(
-        err instanceof Error
-          ? err.message
-          : 'Something went wrong. Please try again.'
-      )
+      setError(err instanceof Error ? err.message : t.genericError)
     } finally {
       setLoading(false)
     }
@@ -92,18 +190,20 @@ Message: ${formData.message}
         <div className="mb-5 flex items-center gap-3">
           <span className="h-[2px] w-9 bg-[#B88E39]" />
           <p className="text-[10px] font-extrabold tracking-[.3em] text-[#B88E39]">
-            PROJECT ENQUIRY
+            {t.kicker}
           </p>
         </div>
 
-        <h2 className="text-3xl font-black tracking-tight text-[#0D273E] md:text-4xl">
-          Tell Us Your
-          <span className="heading-script text-[#B88E39]"> Idea.</span>
+        <h2 className="font-heading text-3xl font-black tracking-tight text-[#0D273E] md:text-4xl">
+          {t.headingLine}
+          <span className="heading-script text-[#B88E39]">
+            {' '}
+            {t.headingHighlight}
+          </span>
         </h2>
 
-        <p className="mt-3 max-w-lg text-sm leading-7 text-slate-500">
-          Share a few details about your project. Our team will
-          connect with you to understand your requirements.
+        <p className="font-noto-serif mt-3 max-w-lg text-sm leading-7 text-slate-500">
+          {t.subheading}
         </p>
       </div>
 
@@ -113,22 +213,21 @@ Message: ${formData.message}
             <CheckCircle2 size={34} className="text-green-600" />
           </div>
 
-          <h3 className="mt-5 text-2xl font-black text-[#0D273E]">
-            Enquiry Submitted!
+          <h3 className="font-heading mt-5 text-2xl font-black text-[#0D273E]">
+            {t.successTitle}
           </h3>
 
           <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-slate-500">
-            Your enquiry has been saved successfully. You can
-            also share your project details directly with our team on WhatsApp.
+            {t.successDesc}
           </p>
 
           <a
             href={whatsappURL}
             target="_blank"
             rel="noopener noreferrer"
-            className="site-button site-button--secondary mt-7 inline-flex items-center justify-center gap-3 rounded-lg bg-green-600 px-7 py-4 text-xs font-extrabold tracking-wider text-white transition-all duration-300 hover:-translate-y-1 hover:bg-green-700 hover:shadow-lg"
+            className="site-button site-button--secondary mt-7 inline-flex items-center justify-center gap-3 rounded-full bg-green-600 px-7 py-4 text-xs font-extrabold tracking-wider !text-white transition-all duration-300 hover:-translate-y-1 hover:bg-green-700 hover:shadow-lg"
           >
-            CONTINUE ON WHATSAPP
+            {t.continueWhatsapp}
             <ArrowUpRight size={17} />
           </a>
 
@@ -141,7 +240,7 @@ Message: ${formData.message}
             }}
             className="mt-6 block w-full text-center text-xs font-bold text-[#B88E39] transition-colors hover:text-[#0D273E]"
           >
-            SUBMIT ANOTHER ENQUIRY
+            {t.submitAnother}
           </button>
         </div>
       ) : (
@@ -150,7 +249,7 @@ Message: ${formData.message}
             <div>
               <label htmlFor="name" className={labelClass}>
                 <UserRound size={15} className="text-[#B88E39]" />
-                FULL NAME *
+                {t.nameLabel}
               </label>
 
               <input
@@ -159,7 +258,7 @@ Message: ${formData.message}
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                placeholder="Enter your name"
+                placeholder={t.namePlaceholder}
                 minLength={2}
                 maxLength={100}
                 autoComplete="name"
@@ -171,7 +270,7 @@ Message: ${formData.message}
             <div>
               <label htmlFor="phone" className={labelClass}>
                 <Phone size={15} className="text-[#B88E39]" />
-                PHONE NUMBER *
+                {t.phoneLabel}
               </label>
 
               <input
@@ -180,7 +279,7 @@ Message: ${formData.message}
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="Enter 10 digit number"
+                placeholder={t.phonePlaceholder}
                 pattern="[0-9]{10}"
                 maxLength={10}
                 inputMode="numeric"
@@ -194,7 +293,7 @@ Message: ${formData.message}
           <div>
             <label htmlFor="service" className={labelClass}>
               <Wrench size={15} className="text-[#B88E39]" />
-              SELECT SERVICE *
+              {t.serviceLabel}
             </label>
 
             <select
@@ -205,31 +304,22 @@ Message: ${formData.message}
               required
               className={`${inputClass} cursor-pointer`}
             >
-              <option value="">Choose a service</option>
-              <option>Flex & Digital Printing</option>
-              <option>Banner Printing</option>
-              <option>Acrylic Letters & Boards</option>
-              <option>3D LED Letters</option>
-              <option>Glow Sign Boards</option>
-              <option>ACP Fabrication & Elevation</option>
-              <option>Neon Signs</option>
-              <option>Metal & Steel Letters</option>
-              <option>Vinyl Printing</option>
-              <option>Visiting Cards</option>
-              <option>Name Plates</option>
-              <option>Laser Cutting</option>
-              <option>CNC Cutting</option>
-              <option>Radium Cutting</option>
-              <option>2D & 3D Digital Boards</option>
-              <option>Other</option>
+              <option value="">{t.servicePlaceholder}</option>
+              {serviceOptions.map((service) => (
+                <option key={service} value={service}>
+                  {isHi ? hiServiceMap[service] || service : service}
+                </option>
+              ))}
             </select>
           </div>
 
           <div>
             <label htmlFor="size" className={labelClass}>
               <Ruler size={15} className="text-[#B88E39]" />
-              APPROXIMATE SIZE
-              <span className="font-normal text-slate-400">(OPTIONAL)</span>
+              {t.sizeLabel}
+              <span className="font-normal text-slate-400">
+                {t.sizeOptional}
+              </span>
             </label>
 
             <input
@@ -238,7 +328,7 @@ Message: ${formData.message}
               name="size"
               value={formData.size}
               onChange={handleChange}
-              placeholder="Example: 10 x 5 feet"
+              placeholder={t.sizePlaceholder}
               className={inputClass}
             />
           </div>
@@ -246,7 +336,7 @@ Message: ${formData.message}
           <div>
             <label htmlFor="message" className={labelClass}>
               <MessageSquareText size={15} className="text-[#B88E39]" />
-              PROJECT DETAILS *
+              {t.messageLabel}
             </label>
 
             <textarea
@@ -254,7 +344,7 @@ Message: ${formData.message}
               name="message"
               value={formData.message}
               onChange={handleChange}
-              placeholder="Tell us about your project and requirements..."
+              placeholder={t.messagePlaceholder}
               required
               minLength={5}
               maxLength={2000}
@@ -279,9 +369,9 @@ Message: ${formData.message}
           <button
             type="submit"
             disabled={loading}
-            className="site-button site-button--secondary group flex w-full items-center justify-center gap-3 rounded-lg bg-[#0D273E] px-6 py-5 text-xs font-extrabold tracking-[.16em] text-white shadow-lg shadow-[#0D273E]/10 transition-all duration-300 hover:-translate-y-1 hover:bg-[#B88E39] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+            className="site-button site-button--secondary group flex w-full items-center justify-center gap-3 rounded-full bg-[#0D273E] px-6 py-5 text-xs font-extrabold tracking-[.16em] !text-white shadow-lg shadow-[#0D273E]/10 transition-all duration-300 hover:-translate-y-1 hover:bg-[#B88E39] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
           >
-            {loading ? 'SUBMITTING...' : 'SEND ENQUIRY'}
+            {loading ? t.submittingBtn : t.submitBtn}
 
             {!loading && (
               <Send
@@ -292,7 +382,7 @@ Message: ${formData.message}
           </button>
 
           <p className="text-center text-[10px] leading-5 text-slate-400">
-            Your project details will be shared securely with our team.
+            {t.secureNote}
           </p>
         </form>
       )}

@@ -5,71 +5,170 @@ import {
   CheckCircle2,
   ArrowUpRight,
 } from 'lucide-react'
+import { useLanguage } from '../../i18n/LanguageContext'
 
-const steps = [
+const stepMeta = [
   {
-    title: 'Understand',
-    description: 'We understand your business, requirements and signage goals.',
     icon: Lightbulb,
-    tag: 'DISCOVER',
     image: '/images/card1.png',
-    backTitle: 'First, We Listen.',
-    backDescription:
-      'Every successful signage project starts with understanding your brand.',
-    points: [
-      'Understanding your business',
-      'Discussing your requirements',
-      'Planning project goals',
-    ],
   },
   {
-    title: 'Design',
-    description: 'We plan a creative design that represents your brand identity.',
     icon: PencilRuler,
-    tag: 'PLAN & CREATE',
     image: '/images/card2.png',
-    backTitle: 'Ideas Into Design.',
-    backDescription:
-      'We transform your ideas into creative concepts that reflect your identity.',
-    points: [
-      'Creative concept planning',
-      'Design and layout preparation',
-      'Review and approval',
-    ],
   },
   {
-    title: 'Create',
-    description: 'Your signage project moves into production and fabrication.',
     icon: Settings,
-    tag: 'PRODUCTION',
     image: '/images/card3.png',
-    backTitle: 'Crafted With Care.',
-    backDescription:
-      'Our team brings the approved design to life with attention to every detail.',
-    points: [
-      'Material selection',
-      'Precision fabrication',
-      'Quality inspection',
-    ],
   },
   {
-    title: 'Deliver',
-    description: 'We complete your project with attention to the final details.',
     icon: CheckCircle2,
-    tag: 'FINAL RESULT',
     image: '/images/card4.png',
-    backTitle: 'Ready To Be Seen.',
-    backDescription:
-      'We finish with careful installation and a professional final result.',
-    points: [
-      'Final finishing checks',
-      'Professional installation',
-      'Project handover',
-    ],
   },
 ]
 
+const translations = {
+  en: {
+    kicker: 'HOW WE WORK',
+    headingLine: 'FROM IDEA TO',
+    headingHighlight: 'IMPACT.',
+    subheading:
+      'Every great sign begins with an idea. Our carefully planned process transforms your vision into impactful brand experiences.',
+    hoverToExplore: 'HOVER TO EXPLORE',
+    processLabel: '123SIGNART PROCESS',
+    bottomText: 'From the first conversation to the final installation.',
+    steps: [
+      {
+        title: 'Understand',
+        description: 'We understand your business, requirements and signage goals.',
+        tag: 'DISCOVER',
+        backTitle: 'First, We Listen.',
+        backDescription:
+          'Every successful signage project starts with understanding your brand.',
+        points: [
+          'Understanding your business',
+          'Discussing your requirements',
+          'Planning project goals',
+        ],
+      },
+      {
+        title: 'Design',
+        description: 'We plan a creative design that represents your brand identity.',
+        tag: 'PLAN & CREATE',
+        backTitle: 'Ideas Into Design.',
+        backDescription:
+          'We transform your ideas into creative concepts that reflect your identity.',
+        points: [
+          'Creative concept planning',
+          'Design and layout preparation',
+          'Review and approval',
+        ],
+      },
+      {
+        title: 'Create',
+        description: 'Your signage project moves into production and fabrication.',
+        tag: 'PRODUCTION',
+        backTitle: 'Crafted With Care.',
+        backDescription:
+          'Our team brings the approved design to life with attention to every detail.',
+        points: [
+          'Material selection',
+          'Precision fabrication',
+          'Quality inspection',
+        ],
+      },
+      {
+        title: 'Deliver',
+        description: 'We complete your project with attention to the final details.',
+        tag: 'FINAL RESULT',
+        backTitle: 'Ready To Be Seen.',
+        backDescription:
+          'We finish with careful installation and a professional final result.',
+        points: [
+          'Final finishing checks',
+          'Professional installation',
+          'Project handover',
+        ],
+      },
+    ],
+  },
+  hi: {
+    kicker: 'हम कैसे काम करते हैं',
+    headingLine: 'विचार से',
+    headingHighlight: 'प्रभाव तक।',
+    subheading:
+      'हर बेहतरीन साइन की शुरुआत एक विचार से होती है। हमारी सुनियोजित प्रक्रिया आपके विजन को प्रभावशाली ब्रांड अनुभव में बदलती है।',
+    hoverToExplore: 'देखने के लिए होवर करें',
+    processLabel: '123SIGNART प्रक्रिया',
+    bottomText: 'पहली बातचीत से लेकर अंतिम इंस्टॉलेशन तक।',
+    steps: [
+      {
+        title: 'समझना',
+        description: 'हम आपके बिजनेस, जरूरतों और साइनेज लक्ष्यों को समझते हैं।',
+        tag: 'डिस्कवर',
+        backTitle: 'सबसे पहले, हम सुनते हैं।',
+        backDescription:
+          'हर सफल साइनेज प्रोजेक्ट की शुरुआत आपके ब्रांड को समझने से होती है।',
+        points: [
+          'आपका बिजनेस समझना',
+          'आपकी जरूरतों पर चर्चा करना',
+          'प्रोजेक्ट लक्ष्यों की योजना बनाना',
+        ],
+      },
+      {
+        title: 'डिजाइन',
+        description:
+          'हम एक क्रिएटिव डिजाइन तैयार करते हैं जो आपकी ब्रांड पहचान को दर्शाता है।',
+        tag: 'प्लान और क्रिएट',
+        backTitle: 'विचारों से डिजाइन तक।',
+        backDescription:
+          'हम आपके विचारों को क्रिएटिव कॉन्सेप्ट्स में बदलते हैं जो आपकी पहचान को दर्शाते हैं।',
+        points: [
+          'क्रिएटिव कॉन्सेप्ट प्लानिंग',
+          'डिजाइन और लेआउट तैयारी',
+          'रिव्यू और अप्रूवल',
+        ],
+      },
+      {
+        title: 'निर्माण',
+        description:
+          'आपका साइनेज प्रोजेक्ट प्रोडक्शन और फैब्रिकेशन में आगे बढ़ता है।',
+        tag: 'प्रोडक्शन',
+        backTitle: 'देखभाल के साथ निर्मित।',
+        backDescription:
+          'हमारी टीम हर डिटेल पर ध्यान देते हुए अप्रूव्ड डिजाइन को जीवन में उतारती है।',
+        points: [
+          'मटीरियल का चयन',
+          'सटीक फैब्रिकेशन',
+          'क्वालिटी जांच',
+        ],
+      },
+      {
+        title: 'डिलीवरी',
+        description:
+          'हम अंतिम डिटेल्स पर ध्यान देते हुए आपका प्रोजेक्ट पूरा करते हैं।',
+        tag: 'अंतिम परिणाम',
+        backTitle: 'दिखने के लिए तैयार।',
+        backDescription:
+          'हम सावधानीपूर्वक इंस्टॉलेशन और प्रोफेशनल अंतिम परिणाम के साथ काम पूरा करते हैं।',
+        points: [
+          'अंतिम फिनिशिंग जांच',
+          'प्रोफेशनल इंस्टॉलेशन',
+          'प्रोजेक्ट हैंडओवर',
+        ],
+      },
+    ],
+  },
+} as const
+
 function OurProcess() {
+  const { language } = useLanguage()
+  const t = translations[language === 'hi' ? 'hi' : 'en']
+
+  const steps = stepMeta.map((meta, index) => ({
+    ...meta,
+    ...t.steps[index],
+  }))
+
   return (
     <section className="relative overflow-hidden bg-white py-20 text-[#0D273E] md:py-24">
       {/* BACKGROUND GLOW */}
@@ -82,21 +181,20 @@ function OurProcess() {
           <div className="mb-5 inline-flex items-center gap-3">
             <span className="h-px w-8 bg-[#B88E39]" />
             <p className="text-[11px] font-bold tracking-[0.35em] text-[#B88E39]">
-              HOW WE WORK
+              {t.kicker}
             </p>
             <span className="h-px w-8 bg-[#B88E39]" />
           </div>
 
           <h2 className="font-heading text-4xl font-black leading-[1.05] text-[#0D273E] md:text-6xl lg:text-7xl">
-            FROM IDEA TO
+            {t.headingLine}
             <span className="heading-script mt-2 block text-[#B88E39]">
-              IMPACT.
+              {t.headingHighlight}
             </span>
           </h2>
 
           <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#0D273E]/60 md:text-base">
-            Every great sign begins with an idea. Our carefully planned
-            process transforms your vision into impactful brand experiences.
+            {t.subheading}
           </p>
         </div>
 
@@ -107,7 +205,7 @@ function OurProcess() {
 
             return (
               <div
-                key={step.title}
+                key={step.image}
                 tabIndex={0}
                 className="group h-[370px] cursor-pointer rounded-2xl outline-none [perspective:1400px] focus-visible:ring-2 focus-visible:ring-[#B88E39]"
               >
@@ -149,7 +247,7 @@ function OurProcess() {
                       <div className="mt-5 flex items-center justify-between border-t border-white/25 pt-3">
                         <span className="h-[3px] w-12 rounded-full bg-[#D4AF65]" />
                         <span className="text-[9px] font-semibold tracking-widest text-white/75">
-                          HOVER TO EXPLORE
+                          {t.hoverToExplore}
                         </span>
                       </div>
                     </div>
@@ -203,7 +301,7 @@ function OurProcess() {
 
                     <div className="relative z-10 mt-auto flex items-center justify-between pt-5">
                       <span className="text-[9px] tracking-widest text-white/45">
-                        123SIGNART PROCESS
+                        {t.processLabel}
                       </span>
 
                       <ArrowUpRight size={20} className="text-[#D4AF65]" />
@@ -221,7 +319,7 @@ function OurProcess() {
         <div className="mt-12 flex items-center justify-center gap-4 text-center">
           <span className="h-px w-8 bg-[#B88E39]/50" />
           <p className="text-xs tracking-wide text-[#0D273E]/50">
-            From the first conversation to the final installation.
+            {t.bottomText}
           </p>
           <span className="h-px w-8 bg-[#B88E39]/50" />
         </div>
